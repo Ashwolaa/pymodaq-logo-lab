@@ -140,7 +140,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
   var DEF = { tl:'#306998', tr:'#2F8FE0', bl:'#FFBE0B', br:'#FFD43B', screen:'#0B1F33', curve:'#FFD43B',
     sign:'twolobe', link:'none', gap:0, tileR:12, screenSize:44, screenR:13, ring:1.4,
     amp:1, freq:2.5, damp:0.6, sw:3.2, dots:true,
-    icons:true, font:'Poppins', weight:700, inkLight:'#0B1F33', inkDark:'#FFFFFF', moFollow:true, mo:'#2F8FE0',
+    icons:true, axisColor:'#A5C4E0', axisW:4, axisHead:'filled', font:'Poppins', weight:700, inkLight:'#0B1F33', inkDark:'#FFFFFF', moFollow:true, mo:'#2F8FE0',
     g_tl:'atom', g_tr:'spectrum', g_bl:'laser', g_br:'scope', iconColor:'#0B1F33', iconW:1.6, iconMin:80, iconSize:15, iconPos:'diag', layout:'grid', orbitR:37, ringW:2.6, ringColor:'#A5C4E0', oGap:6, oTile:22, oTileR:8, oScreen:22, nGap:2.5, nTile:25, nR:7, nScreen:34, nScreenR:9, depth:5, lift:7, n_tl:'', n_tr:'', n_bl:'', n_br:'' };
   var GL = {
     wave: '<path d="M-6 0 C-4.5 -6 -1.5 -6 0 0 C1.5 6 4.5 6 6 0"/>',
@@ -259,6 +259,8 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
     { title:'Signal', items:[
       ['curve','Signal color','color'],['sw','Line thickness','range',1.5,6,0.1],
       ['amp','Height','range',0.3,1.25,0.05],['freq','Frequency / count','range',1,6,0.5],['damp','Damping','range',0,1,0.05]] },
+    { title:'Splash axes', items:[
+      ['axisColor','Axes color','color'],['axisW','Axes thickness','range',2,7,0.2],['axisHead','Arrowheads','select',[['filled','Filled'],['open','Open'],['none','None']]]] },
     { title:'Name (PyMoDAQ lettering)', items:[
       ['font','Font','select'],['weight','Weight','range',500,800,100],
       ['inkLight','Letters on light','color'],['inkDark','Letters on dark','color'],
@@ -511,11 +513,22 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
   function nameText(st, x, y, size, ink) {
     return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-family="\'' + st.font + '\', Arial, sans-serif" font-weight="' + st.weight + '" fill="' + ink + '">Py<tspan fill="' + (st.moFollow ? st.tr : st.mo) + '">Mo</tspan>DAQ</text>';
   }
+  function axesSvg(st, A) {
+    var w = st.axisW, c = st.axisColor, h = st.axisHead, d, head = '';
+    var pr = ' fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"';
+    if (h === 'filled') {
+      d = 'M28 371 V42 M28 371 H760';
+      head = '<path d="M28 18 L17 45 L39 45 Z M789 371 L762 360 L762 382 Z" fill="' + c + '" stroke="' + c + '" stroke-width="' + f(w * 0.7) + '" stroke-linejoin="round"/>';
+    } else if (h === 'open') {
+      d = 'M28 371 V24 M28 371 H782 M15 45 L28 20 L41 45 M757 358 L784 371 L757 384';
+    } else d = 'M28 371 V24 M28 371 H782';
+    return '<g' + (A ? ' class="sp-axes"' : '') + '><path d="' + d + '"' + pr + '/>' + head + '</g>';
+  }
   function splashSvg(st, id, plain, anim) {
     var A = anim ? 1 : 0;
     var xmlns = plain ? ' xmlns="http://www.w3.org/2000/svg"' : '';
     return '<svg viewBox="0 0 816 400"' + xmlns + ' role="img" aria-label="Splash screen"><rect width="816" height="400" fill="#0B1F33"/>' +
-      '<path' + (A ? ' class="sp-axes"' : '') + ' d="M28 371 V27 M18 43 L28 22 L37 43 M28 371 H778 M759 361 L783 371 L759 380" fill="none" stroke="#DCE8F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>' +
+      axesSvg(st, A) +
       '<path' + (A ? ' class="sp-curve" pathLength="1"' : '') + ' d="M56 181 C62 127 73 68 84 68 C118 68 125 346 159 346 C192 346 199 195 231 195 C268 195 277 275 314 275 C345 275 352 231 382 231 C414 231 422 256 454 256 C482 256 489 241 517 241 C549 241 557 249 589 249 C621 249 629 246 661 246 C716 246 728 248 784 248" fill="none" stroke="' + st.curve + '" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>' +
       nest(logoSvg(st, id, A ? { px: 89, anim: anim } : { px: 89 }), 171, 29, 89).replace(' aria-hidden="true"', '') +
       (A ? '<g class="sp-name">' : '') + nameText(st, 279, 103, 67, st.inkDark) + (A ? '</g>' : '') +
@@ -711,6 +724,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
         else if (k === 'sign') { if (SIGNIDS.indexOf(v) >= 0) out[k] = v; }
         else if (k === 'link') { if (LINKIDS.indexOf(v) >= 0) out[k] = v; }
         else if (k === 'font') { if (FONTS.indexOf(v) >= 0) out[k] = v; }
+        else if (k === 'axisHead') { if (v === 'filled' || v === 'open' || v === 'none') out[k] = v; }
         else if (k === 'iconPos') { if (v === 'diag' || v === 'side') out[k] = v; }
         else if (/^g_/.test(k)) { if (/^(none|font|[a-z]+|g:[a-z0-9_]{1,40})$/.test(v)) out[k] = v; }
         else if (/^n_/.test(k)) { if (/^[a-z0-9_]{0,40}$/.test(v)) out[k] = v; }
@@ -932,7 +946,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
     }
     if (target === 'splash' && kind === 'build') {
       var tl = function (v) { return loop ? '88%{' + v + '}96%,100%{opacity:0}' : '100%{' + v + '}'; };
-      css += '@keyframes sa{0%{opacity:0}8%{opacity:.85}' + tl('opacity:.85') + '}.sp-axes{animation:' + ease('sa') + '}';
+      css += '@keyframes sa{0%{opacity:0}8%{opacity:1}' + tl('opacity:1') + '}.sp-axes{animation:' + ease('sa') + '}';
       css += '@keyframes sc{0%,5%{opacity:0;stroke-dashoffset:1}6%{opacity:1;stroke-dashoffset:1}45%{opacity:1;stroke-dashoffset:0}' + tl('opacity:1;stroke-dashoffset:0') + '}.sp-curve{stroke-dasharray:1;animation:' + ease('sc') + '}';
       css += '@keyframes sn{0%,50%{opacity:0;transform:translateX(-16px)}66%{opacity:1;transform:none}' + tl('opacity:1;transform:none') + '}.sp-name{transform-box:fill-box;animation:' + ease('sn') + '}';
       css += '@keyframes st{0%,58%{opacity:0}74%{opacity:1}' + tl('opacity:1') + '}.sp-tag{animation:' + ease('st') + '}';
@@ -977,7 +991,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
     panel.insertAdjacentHTML('afterbegin', '<div class="modebar"><div class="seg" role="group" aria-label="Mode" id="modeseg"><button type="button" data-m="simple">Simple</button><button type="button" data-m="advanced">Advanced</button></div><span class="note" id="modenote" style="margin:0"></span></div>');
     [].forEach.call(panel.querySelectorAll('section.grp'), function (sec) {
       var h = sec.querySelector('h2'); if (!h) return;
-      if (/^(How tiles|Tiles|Screen|Orbit ring|Layout shape|Signal|Tile icons|Share your version)/.test(h.textContent)) sec.setAttribute('data-adv', '');
+      if (/^(How tiles|Tiles|Screen|Orbit ring|Layout shape|Signal|Splash axes|Tile icons|Share your version)/.test(h.textContent)) sec.setAttribute('data-adv', '');
     });
     function mk(el) { if (el) el.setAttribute('data-adv', ''); }
     ['c-weight', 'c-inkLight', 'c-inkDark', 'c-moFollow', 'c-mo'].forEach(function (id) { var e = document.getElementById(id); mk(e && e.closest('.row, .check')); });
