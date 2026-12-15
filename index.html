@@ -76,6 +76,12 @@ textarea { width: 100%; min-height: 110px; font: 12px ui-monospace, Menlo, monos
 .ti select { min-width: 0; width: 100%; }
 .ti input[type=text] { grid-column: 2; }
 .uses { margin-top: 24px; display: grid; gap: 16px; }
+.stage-col .uses { margin-top: 0; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; margin: 4px 0 6px; }
+.tabs button { border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 600 13px var(--body); padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.tabs button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.tab-off { display: none !important; }
 .uses h2 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
 .uses .splash svg { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
 .uses .locks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -123,7 +129,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
   <h2>In use: splash screen and logo with name</h2>
   <div class="splash" id="splash"></div>
   <div class="locks" id="locks"></div>
-  <p class="note">Font, weight and letter colors are set under "Name" in the controls.</p>
+  <p class="note">These previews follow the controls on the left of this tab: name, splash axes and curve.</p>
 </div>
 </div>
 
@@ -140,7 +146,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
   var DEF = { tl:'#306998', tr:'#2F8FE0', bl:'#FFBE0B', br:'#FFD43B', screen:'#0B1F33', curve:'#FFD43B',
     sign:'twolobe', link:'none', gap:0, tileR:12, screenSize:44, screenR:13, ring:1.4,
     amp:1, freq:2.5, damp:0.6, sw:3.2, dots:true,
-    icons:true, axisColor:'#A5C4E0', axisW:4, axisHead:'filled', font:'Poppins', weight:700, inkLight:'#0B1F33', inkDark:'#FFFFFF', moFollow:true, mo:'#2F8FE0',
+    icons:true, axisColor:'#A5C4E0', axisW:4, axisHead:'filled', axisSize:1, axisDash:'solid', axisTicks:0, curveW:6.4, curveDash:'solid', curveGlow:0, font:'Poppins', weight:700, inkLight:'#0B1F33', inkDark:'#FFFFFF', moFollow:true, mo:'#2F8FE0',
     g_tl:'atom', g_tr:'spectrum', g_bl:'laser', g_br:'scope', iconColor:'#0B1F33', iconW:1.6, iconMin:80, iconSize:15, iconPos:'diag', layout:'grid', orbitR:37, ringW:2.6, ringColor:'#A5C4E0', oGap:6, oTile:22, oTileR:8, oScreen:22, nGap:2.5, nTile:25, nR:7, nScreen:34, nScreenR:9, depth:5, lift:7, n_tl:'', n_tr:'', n_bl:'', n_br:'' };
   var GL = {
     wave: '<path d="M-6 0 C-4.5 -6 -1.5 -6 0 0 C1.5 6 4.5 6 6 0"/>',
@@ -260,7 +266,14 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
       ['curve','Signal color','color'],['sw','Line thickness','range',1.5,6,0.1],
       ['amp','Height','range',0.3,1.25,0.05],['freq','Frequency / count','range',1,6,0.5],['damp','Damping','range',0,1,0.05]] },
     { title:'Splash axes', items:[
-      ['axisColor','Axes color','color'],['axisW','Axes thickness','range',2,7,0.2],['axisHead','Arrowheads','select',[['filled','Filled'],['open','Open'],['none','None']]]] },
+      ['axisColor','Color','color'],['axisW','Thickness','range',2,8,0.2],
+      ['axisDash','Line style','select',[['solid','Solid'],['dashed','Dashed'],['dotted','Dotted']]],
+      ['axisHead','Arrowhead','select',[['filled','Filled triangle'],['stealth','Pointed (stealth)'],['open','Open chevron'],['none','None']]],
+      ['axisSize','Arrowhead size','range',0.6,1.8,0.1],['axisTicks','Tick marks','range',0,12,1]] },
+    { title:'Splash curve', items:[
+      ['curveW','Thickness','range',2,12,0.2],
+      ['curveDash','Line style','select',[['solid','Solid'],['dashed','Dashed'],['dotted','Dotted']]],
+      ['curveGlow','Glow','range',0,1,0.1]] },
     { title:'Name (PyMoDAQ lettering)', items:[
       ['font','Font','select'],['weight','Weight','range',500,800,100],
       ['inkLight','Letters on light','color'],['inkDark','Letters on dark','color'],
@@ -513,23 +526,46 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
   function nameText(st, x, y, size, ink) {
     return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-family="\'' + st.font + '\', Arial, sans-serif" font-weight="' + st.weight + '" fill="' + ink + '">Py<tspan fill="' + (st.moFollow ? st.tr : st.mo) + '">Mo</tspan>DAQ</text>';
   }
+  function dashAttr(kind, w) { return kind === 'dashed' ? ' stroke-dasharray="' + f(w * 3) + ' ' + f(w * 2.4) + '"' : kind === 'dotted' ? ' stroke-dasharray="0 ' + f(w * 2.2) + '"' : ''; }
   function axesSvg(st, A) {
-    var w = st.axisW, c = st.axisColor, h = st.axisHead, d, head = '';
-    var pr = ' fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"';
-    if (h === 'filled') {
-      d = 'M28 371 V42 M28 371 H760';
-      head = '<path d="M28 18 L17 45 L39 45 Z M789 371 L762 360 L762 382 Z" fill="' + c + '" stroke="' + c + '" stroke-width="' + f(w * 0.7) + '" stroke-linejoin="round"/>';
-    } else if (h === 'open') {
-      d = 'M28 371 V24 M28 371 H782 M15 45 L28 20 L41 45 M757 358 L784 371 L757 384';
-    } else d = 'M28 371 V24 M28 371 H782';
-    return '<g' + (A ? ' class="sp-axes"' : '') + '><path d="' + d + '"' + pr + '/>' + head + '</g>';
+    var w = st.axisW, c = st.axisColor, h = st.axisHead, u = st.axisSize, L = 26 * u, W = 11 * u, ox = 28, oy = 371;
+    var ty = [28, 18], tx = [790, 371], endY, endX, head = '', P = function (x, y) { return f(x) + ' ' + f(y); };
+    function mk(tip, dx, dy) {
+      var px = -dy, py = dx, bx = tip[0] - dx * L, by = tip[1] - dy * L, l = [bx + px * W, by + py * W], r = [bx - px * W, by - py * W];
+      if (h === 'filled') return { end: [bx + dx * L * 0.4, by + dy * L * 0.4], d: 'M' + P(tip[0], tip[1]) + ' L' + P(l[0], l[1]) + ' L' + P(r[0], r[1]) + ' Z', fill: true };
+      if (h === 'stealth') { var nx = bx + dx * L * 0.3, ny = by + dy * L * 0.3; return { end: [nx, ny], d: 'M' + P(tip[0], tip[1]) + ' L' + P(l[0], l[1]) + ' L' + P(nx, ny) + ' L' + P(r[0], r[1]) + ' Z', fill: true }; }
+      if (h === 'open') { var k = 0.9; return { end: tip, d: 'M' + P(tip[0] - dx * L * k + px * W, tip[1] - dy * L * k + py * W) + ' L' + P(tip[0], tip[1]) + ' L' + P(tip[0] - dx * L * k - px * W, tip[1] - dy * L * k - py * W), fill: false }; }
+      return { end: tip, d: '', fill: false };
+    }
+    var hy = mk(ty, 0, -1), hx = mk(tx, 1, 0), ticks = '';
+    if (h === 'none') { hy.end = [28, 24]; hx.end = [782, 371]; }
+    var d = 'M' + P(ox, oy) + ' V' + f(hy.end[1]) + ' M' + P(ox, oy) + ' H' + f(hx.end[0]);
+    if (st.axisTicks > 0) {
+      var n = Math.round(st.axisTicks), tl = 6 + w;
+      for (var i = 1; i <= n; i++) {
+        var xx = ox + (hx.end[0] - L * 1.2 - ox) * i / (n + 0.4), yy = oy - (oy - hy.end[1] - L * 1.2) * i / (n + 0.4);
+        ticks += 'M' + P(xx, oy) + ' V' + f(oy - tl) + ' M' + P(ox, yy) + ' H' + f(ox + tl);
+      }
+    }
+    var ln = ' fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"';
+    var out = '<path d="' + d + '"' + ln + dashAttr(st.axisDash, w) + '/>';
+    if (ticks) out += '<path d="' + ticks + '"' + ln + '/>';
+    [hy, hx].forEach(function (o) { if (o.d) out += o.fill ? '<path d="' + o.d + '" fill="' + c + '" stroke="' + c + '" stroke-width="' + f(w * 0.7) + '" stroke-linejoin="round"/>' : '<path d="' + o.d + '"' + ln + '/>'; });
+    return '<g' + (A ? ' class="sp-axes"' : '') + '>' + out + '</g>';
+  }
+  var CURVE_D = 'M56 181 C62 127 73 68 84 68 C118 68 125 346 159 346 C192 346 199 195 231 195 C268 195 277 275 314 275 C345 275 352 231 382 231 C414 231 422 256 454 256 C482 256 489 241 517 241 C549 241 557 249 589 249 C621 249 629 246 661 246 C716 246 728 248 784 248';
+  function curveSvg(st, A, id) {
+    var w = st.curveW, solid = st.curveDash === 'solid', g = st.curveGlow, o = '';
+    var base = ' d="' + CURVE_D + '" fill="none" stroke="' + st.curve + '" stroke-linecap="round" stroke-linejoin="round"';
+    if (g > 0) o += '<defs><filter id="glow' + id + '" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="7"/></filter></defs><path' + base + ' stroke-width="' + f(w * 2.4) + '" opacity="' + f(g * 0.7) + '" filter="url(#glow' + id + ')"/>';
+    return o + '<path' + (A ? ' class="sp-curve"' + (solid ? ' pathLength="1"' : '') : '') + base + ' stroke-width="' + w + '"' + dashAttr(st.curveDash, w) + '/>';
   }
   function splashSvg(st, id, plain, anim) {
     var A = anim ? 1 : 0;
     var xmlns = plain ? ' xmlns="http://www.w3.org/2000/svg"' : '';
     return '<svg viewBox="0 0 816 400"' + xmlns + ' role="img" aria-label="Splash screen"><rect width="816" height="400" fill="#0B1F33"/>' +
       axesSvg(st, A) +
-      '<path' + (A ? ' class="sp-curve" pathLength="1"' : '') + ' d="M56 181 C62 127 73 68 84 68 C118 68 125 346 159 346 C192 346 199 195 231 195 C268 195 277 275 314 275 C345 275 352 231 382 231 C414 231 422 256 454 256 C482 256 489 241 517 241 C549 241 557 249 589 249 C621 249 629 246 661 246 C716 246 728 248 784 248" fill="none" stroke="' + st.curve + '" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      curveSvg(st, A, id) +
       nest(logoSvg(st, id, A ? { px: 89, anim: anim } : { px: 89 }), 171, 29, 89).replace(' aria-hidden="true"', '') +
       (A ? '<g class="sp-name">' : '') + nameText(st, 279, 103, 67, st.inkDark) + (A ? '</g>' : '') +
       '<text' + (A ? ' class="sp-tag"' : '') + ' x="171" y="153" font-size="29" font-family="Inter, Arial, sans-serif" fill="#DCE8F5">Modular Data Acquisition with Python</text></svg>';
@@ -724,7 +760,8 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
         else if (k === 'sign') { if (SIGNIDS.indexOf(v) >= 0) out[k] = v; }
         else if (k === 'link') { if (LINKIDS.indexOf(v) >= 0) out[k] = v; }
         else if (k === 'font') { if (FONTS.indexOf(v) >= 0) out[k] = v; }
-        else if (k === 'axisHead') { if (v === 'filled' || v === 'open' || v === 'none') out[k] = v; }
+        else if (k === 'axisHead') { if (['filled', 'stealth', 'open', 'none'].indexOf(v) >= 0) out[k] = v; }
+        else if (k === 'axisDash' || k === 'curveDash') { if (['solid', 'dashed', 'dotted'].indexOf(v) >= 0) out[k] = v; }
         else if (k === 'iconPos') { if (v === 'diag' || v === 'side') out[k] = v; }
         else if (/^g_/.test(k)) { if (/^(none|font|[a-z]+|g:[a-z0-9_]{1,40})$/.test(v)) out[k] = v; }
         else if (/^n_/.test(k)) { if (/^[a-z0-9_]{0,40}$/.test(v)) out[k] = v; }
@@ -947,7 +984,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
     if (target === 'splash' && kind === 'build') {
       var tl = function (v) { return loop ? '88%{' + v + '}96%,100%{opacity:0}' : '100%{' + v + '}'; };
       css += '@keyframes sa{0%{opacity:0}8%{opacity:1}' + tl('opacity:1') + '}.sp-axes{animation:' + ease('sa') + '}';
-      css += '@keyframes sc{0%,5%{opacity:0;stroke-dashoffset:1}6%{opacity:1;stroke-dashoffset:1}45%{opacity:1;stroke-dashoffset:0}' + tl('opacity:1;stroke-dashoffset:0') + '}.sp-curve{stroke-dasharray:1;animation:' + ease('sc') + '}';
+      css += st.curveDash === 'solid' ? '@keyframes sc{0%,5%{opacity:0;stroke-dashoffset:1}6%{opacity:1;stroke-dashoffset:1}45%{opacity:1;stroke-dashoffset:0}' + tl('opacity:1;stroke-dashoffset:0') + '}.sp-curve{stroke-dasharray:1;animation:' + ease('sc') + '}' : '@keyframes sc{0%,5%{opacity:0}45%{opacity:1}' + tl('opacity:1') + '}.sp-curve{animation:' + ease('sc') + '}';
       css += '@keyframes sn{0%,50%{opacity:0;transform:translateX(-16px)}66%{opacity:1;transform:none}' + tl('opacity:1;transform:none') + '}.sp-name{transform-box:fill-box;animation:' + ease('sn') + '}';
       css += '@keyframes st{0%,58%{opacity:0}74%{opacity:1}' + tl('opacity:1') + '}.sp-tag{animation:' + ease('st') + '}';
     }
@@ -991,7 +1028,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
     panel.insertAdjacentHTML('afterbegin', '<div class="modebar"><div class="seg" role="group" aria-label="Mode" id="modeseg"><button type="button" data-m="simple">Simple</button><button type="button" data-m="advanced">Advanced</button></div><span class="note" id="modenote" style="margin:0"></span></div>');
     [].forEach.call(panel.querySelectorAll('section.grp'), function (sec) {
       var h = sec.querySelector('h2'); if (!h) return;
-      if (/^(How tiles|Tiles|Screen|Orbit ring|Layout shape|Signal|Splash axes|Tile icons|Share your version)/.test(h.textContent)) sec.setAttribute('data-adv', '');
+      if (/^(How tiles|Tiles|Screen|Orbit ring|Layout shape|Signal|Splash axes|Splash curve|Tile icons|Share your version)/.test(h.textContent)) sec.setAttribute('data-adv', '');
     });
     function mk(el) { if (el) el.setAttribute('data-adv', ''); }
     ['c-weight', 'c-inkLight', 'c-inkDark', 'c-moFollow', 'c-mo'].forEach(function (id) { var e = document.getElementById(id); mk(e && e.closest('.row, .check')); });
@@ -1084,5 +1121,31 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
   });
   loadGal();
   try { var fv = document.createElement('link'); fv.rel = 'icon'; fv.href = 'data:image/svg+xml,' + encodeURIComponent(logoSvg(DEF, 'fav', { plain: true, px: 16 }).replace(/ aria-hidden="true"/, '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); document.head.appendChild(fv); } catch (e) {}
+
+  /* ================= Tabs: each group of controls sits next to the preview it changes ================= */
+  (function () {
+    var MAP = { 'logo': ['Starting templates', 'Layout', 'Palette', 'Sign inside the screen', 'How tiles meet the screen', 'Tiles', 'Screen', 'Signal', 'Tile icons'],
+      'name': ['Name (PyMoDAQ lettering)', 'Splash axes', 'Splash curve'], 'animate': ['Animation'], 'export': ['Export and save', 'Share your version', 'Submit your version', 'Gallery'] };
+    var secs = [].slice.call(panel.querySelectorAll(':scope > section.grp')), byTab = {};
+    secs.forEach(function (sec) { var h = sec.querySelector('h2'); if (!h) return; var t = h.textContent; Object.keys(MAP).forEach(function (k) { if (MAP[k].some(function (m) { return t.indexOf(m) === 0; })) { sec.dataset.tab = k; } }); });
+    var nameSec = secs.filter(function (x) { return x.dataset.tab === 'name' && /^Name/.test(x.querySelector('h2').textContent); })[0], axes = secs.filter(function (x) { return /^Splash axes/.test(x.querySelector('h2').textContent); })[0];
+    if (nameSec && axes) panel.insertBefore(nameSec, axes);
+    var col = document.querySelector('.stage-col'), uses = document.querySelector('.uses'); col.appendChild(uses);
+    var mb = panel.querySelector('.modebar');
+    var TABS = [['logo', 'Logo'], ['name', 'Name and splash'], ['animate', 'Animate'], ['export', 'Export and share']];
+    mb.insertAdjacentHTML('afterend', '<div class="tabs" role="tablist" aria-label="Sections" id="tabs">' + TABS.map(function (t) { return '<button type="button" role="tab" data-t="' + t[0] + '" aria-selected="false">' + t[1] + '</button>'; }).join('') + '</div>');
+    function show(t) {
+      document.body.dataset.tab = t;
+      secs.forEach(function (sec) { sec.classList.toggle('tab-off', sec.dataset.tab !== t); });
+      [].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.t === t); });
+      var nm = t === 'name';
+      ['stage', 'sizes', 'warn', 'rand'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.toggle('tab-off', nm); });
+      uses.classList.toggle('tab-off', !nm);
+      try { sessionStorage.setItem('pmq-tab', t); } catch (e) {}
+    }
+    document.getElementById('tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) { show(b.dataset.t); } });
+    var start = 'logo'; try { start = sessionStorage.getItem('pmq-tab') || 'logo'; } catch (e) {}
+    show(start);
+  })();
 })();
 </script>
