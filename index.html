@@ -1,0 +1,1074 @@
+<title>PyMoDAQ Logo Lab</title>
+<meta name="description" content="Design a logo for PyMoDAQ, export it, and submit it to the community gallery.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Montserrat:wght@500;600;700;800&family=Space+Grotesk:wght@500;700&family=Nunito:wght@600;700;800&family=Outfit:wght@500;600;700;800&family=Raleway:wght@600;700;800&family=Lexend:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: sticky preview stage on the left, grouped controls on the right; stacks on a phone. */
+:root {
+  --bg: #F3F6FA; --panel: #FFFFFF; --ink: #14263A; --muted: #4A5B6E; --line: #D3DCE6;
+  --navy: #0B1F33; --blue: #306998; --teal: #0C6E7E; --warn: #9A4B00; --warn-bg: #FFF1DD;
+  --chk-a: #FFFFFF; --chk-b: #E3E9F0;
+  --display: 'Poppins', Arial, sans-serif; --body: 'Inter', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #08141F; --panel: #102337; --ink: #E6EEF6; --muted: #9FB3C8; --line: #24394F;
+  --blue: #7FB3E0; --teal: #7FD6E6; --warn: #FFC27A; --warn-bg: #3A2A10;
+  --chk-a: #1A2D42; --chk-b: #223850; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #08141F; --panel: #102337; --ink: #E6EEF6; --muted: #9FB3C8; --line: #24394F;
+  --blue: #7FB3E0; --teal: #7FD6E6; --warn: #FFC27A; --warn-bg: #3A2A10;
+  --chk-a: #1A2D42; --chk-b: #223850; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45; margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
+h1 { font-family: var(--display); font-size: 28px; font-weight: 700; margin: 0; line-height: 1.1; }
+header p { color: var(--muted); margin: 0; max-width: 56ch; }
+.grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+.stage-col { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.stage { border: 1px solid var(--line); border-radius: 20px; aspect-ratio: 1; display: grid; place-items: center; background: var(--panel); }
+.stage[data-bg="light"] { background: #FFFFFF; }
+.stage[data-bg="dark"] { background: #0B1F33; }
+.stage[data-bg="check"] { background-color: var(--chk-a); background-image: conic-gradient(var(--chk-b) 25%, transparent 0 50%, var(--chk-b) 0 75%, transparent 0); background-size: 24px 24px; }
+.stage svg { width: 72%; height: 72%; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: transparent; color: var(--ink); font: 500 13px var(--body); padding: 7px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.stagebar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.sizes { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--panel); }
+.sizes .chip { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.sizes .box { border-radius: 8px; padding: 6px; display: grid; place-items: center; }
+.box.l { background: #FFFFFF; border: 1px solid var(--line); } .box.d { background: #0B1F33; }
+.warn { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 8px 12px; font-size: 13px; }
+.warn[hidden] { display: none; }
+.panel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+section.grp { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+section.grp h2 { font-family: var(--display); font-size: 15px; font-weight: 600; margin: 0 0 12px; letter-spacing: .02em; }
+.opts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.opt { border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); padding: 6px 4px 5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--ink); font: 500 11px var(--body); }
+.opt svg { width: 100%; max-width: 64px; height: auto; }
+.opt[aria-pressed="true"] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
+.pal { display: grid; grid-template-columns: repeat(2, 12px); grid-template-rows: repeat(2, 12px); gap: 2px; margin: 4px 0; }
+.pal i { border-radius: 3px; display: block; }
+.row { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 3.4em; gap: 10px; align-items: center; margin-top: 8px; }
+.row label { font-size: 13px; color: var(--muted); }
+.row output { font-variant-numeric: tabular-nums; font-size: 12px; text-align: right; color: var(--muted); }
+.row.color { grid-template-columns: 8.5em 40px minmax(0, 1fr); }
+input[type=color] { width: 40px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; }
+input[type=text] { font: 13px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; background: var(--bg); color: var(--ink); width: 100%; min-width: 0; }
+input[type=range] { width: 100%; accent-color: var(--blue); }
+.check { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 13px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: 600 13px var(--body); border-radius: 10px; padding: 9px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.btn.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+:root[data-theme="dark"] .btn.primary { background: #7FB3E0; border-color: #7FB3E0; color: #08141F; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { background: #7FB3E0; border-color: #7FB3E0; color: #08141F; } }
+.btn:focus-visible, .opt:focus-visible, .seg button:focus-visible, input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.note { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+textarea { width: 100%; min-height: 110px; font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--bg); color: var(--ink); margin-top: 10px; }
+.rand { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 8px 14px 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; background: var(--panel); min-width: 0; }
+.rand legend { font-size: 12px; color: var(--muted); padding: 0 6px; }
+.rand label { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.ti { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 6px 10px; align-items: center; margin-top: 8px; }
+.ti label { font-size: 13px; color: var(--muted); }
+.ti select { min-width: 0; width: 100%; }
+.ti input[type=text] { grid-column: 2; }
+.uses { margin-top: 24px; display: grid; gap: 16px; }
+.uses h2 { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 0; }
+.uses .splash svg { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+.uses .locks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.uses .locks svg { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+select { font: 13px var(--body); border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--panel); color: var(--ink); }
+@media (max-width: 600px) { .uses .locks { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .stage-col { position: static; } .stage { aspect-ratio: 4 / 3; } .stage svg { width: 60%; height: 90%; } }
+@media (max-width: 460px) { .row { grid-template-columns: 7em minmax(0, 1fr) 3em; } .row.color { grid-template-columns: 7em 40px minmax(0, 1fr); } }
+body[data-mode="simple"] [data-adv] { display: none !important; }
+.modebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+</style>
+
+<div class="wrap">
+<header>
+  <h1>PyMoDAQ Logo Lab</h1>
+  <p>Design a logo for PyMoDAQ: start from a template, tune it, check it still reads at 16 px, then export it or submit it to the gallery. Nothing is sent unless you submit.</p>
+</header>
+<div class="grid">
+  <div class="stage-col">
+    <div class="stagebar">
+      <div class="seg" role="group" aria-label="Preview background" id="bgseg">
+        <button type="button" data-bg="light" aria-pressed="true">Light</button>
+        <button type="button" data-bg="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-bg="check" aria-pressed="false">Transparent</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="b-surprise">Surprise me</button>
+        <button type="button" class="btn" id="b-reset">Reset</button>
+      </div>
+    </div>
+    <fieldset class="rand" id="rand" data-adv><legend>"Surprise me" shuffles</legend>
+      <label><input type="checkbox" id="r-colors" checked> Colors</label>
+      <label><input type="checkbox" id="r-sign" checked> Sign</label>
+      <label><input type="checkbox" id="r-icons" checked> Tile icons</label>
+      <label><input type="checkbox" id="r-link"> Tabs and wires</label>
+      <label><input type="checkbox" id="r-font"> Name font</label>
+    </fieldset>
+    <div class="stage" id="stage" data-bg="light" role="img" aria-label="Logo preview"></div>
+    <div class="sizes" id="sizes" aria-label="Small size previews"></div>
+    <div class="warn" id="warn" hidden></div>
+  </div>
+  <div class="panel" id="panel"></div>
+</div>
+<div class="uses">
+  <h2>In use: splash screen and logo with name</h2>
+  <div class="splash" id="splash"></div>
+  <div class="locks" id="locks"></div>
+  <p class="note">Font, weight and letter colors are set under "Name" in the controls.</p>
+</div>
+</div>
+
+<script>
+(function () {
+  var SIGNS = [['peak','Peak'],['twolobe','Two-lobe'],['damped','Damped'],['sine','Sine'],['pulse','Pulse'],['spectrum','Spectrum'],['bars','Bars'],['map','2D map']];
+  var LINKS = [['none','None'],['four','Four tabs'],['two','Two tabs'],['out','Wired out']];
+  var PALS = [
+    ['C1 Current', '#306998','#4B8BBE','#FFE873','#FFD43B','#FFD43B'],
+    ['C2 Saturated', '#306998','#2F8FE0','#FFBE0B','#FFD43B','#FFD43B'],
+    ['C3 Teal + amber', '#306998','#17A2B8','#FFB000','#FFD43B','#FFD43B'],
+    ['C4 Teal + orange', '#306998','#1FB5A8','#FF9F1C','#FFD43B','#FFD43B']
+  ];
+  var DEF = { tl:'#306998', tr:'#2F8FE0', bl:'#FFBE0B', br:'#FFD43B', screen:'#0B1F33', curve:'#FFD43B',
+    sign:'twolobe', link:'none', gap:0, tileR:12, screenSize:44, screenR:13, ring:1.4,
+    amp:1, freq:2.5, damp:0.6, sw:3.2, dots:true,
+    icons:true, font:'Poppins', weight:700, inkLight:'#0B1F33', inkDark:'#FFFFFF', moFollow:true, mo:'#2F8FE0',
+    g_tl:'atom', g_tr:'spectrum', g_bl:'laser', g_br:'scope', iconColor:'#0B1F33', iconW:1.6, iconMin:80, iconSize:15, iconPos:'diag', layout:'grid', orbitR:37, ringW:2.6, ringColor:'#A5C4E0', oGap:6, oTile:22, oTileR:8, oScreen:22, nGap:2.5, nTile:25, nR:7, nScreen:34, nScreenR:9, depth:5, lift:7, n_tl:'', n_tr:'', n_bl:'', n_br:'' };
+  var GL = {
+    wave: '<path d="M-6 0 C-4.5 -6 -1.5 -6 0 0 C1.5 6 4.5 6 6 0"/>',
+    atom: '<ellipse rx="6.4" ry="2.5"/><ellipse rx="6.4" ry="2.5" transform="rotate(60)"/><ellipse rx="6.4" ry="2.5" transform="rotate(120)"/><circle r="1.1" fill="currentColor" stroke="none"/>',
+    spectrum: '<path d="M-6.5 5 H-4 L-2.5 -5 L-1 5 H1.5 L3 -1 L4.5 5 H6.5"/>',
+    flask: '<path d="M-2 -6 H2 M-1.6 -6 V-1 L-5.6 5 H5.6 L1.6 -1 V-6 M-3.4 2 H3.4"/>',
+    scope: '<rect x="-6.5" y="-5" width="13" height="10" rx="1.8"/><path d="M-4 0.5 L-2 -2 L0 2.5 L2 -1 L4 0.5"/>',
+    laser: '<path d="M0 -5.5 C2.6 -2.5 2.6 2.5 0 5.5 C-2.6 2.5 -2.6 -2.5 0 -5.5Z M-6.5 -3 H-2 M-6.5 0 H-2 M-6.5 3 H-2 M2 -2.4 L6.5 0 M2 2.4 L6.5 0"/>',
+    camera: '<rect x="-6.5" y="-3" width="13" height="9" rx="1.8"/><circle cx="0" cy="1.5" r="2.5"/><path d="M-2.6 -3 L-1.6 -5.2 H1.6 L2.6 -3"/>',
+    thermo: '<path d="M0 -6.2 A1.7 1.7 0 0 1 1.7 -4.5 V1.2 A3.3 3.3 0 1 1 -1.7 1.2 V-4.5 A1.7 1.7 0 0 1 0 -6.2Z"/><path d="M0 -2 V2.6"/>',
+    magnet: '<path d="M-5 -5.5 V1 A5 5 0 0 0 5 1 V-5.5 H2.4 V1 A2.4 2.4 0 0 1 -2.4 1 V-5.5 Z"/>',
+    gear: '<circle r="3.2"/><circle r="1.1"/>' + [0,45,90,135,180,225,270,315].map(function (a) { return '<path d="M0 -4.6 V-6.4" transform="rotate(' + a + ')"/>'; }).join(''),
+    target: '<circle r="3.8"/><path d="M-6.6 0 H-2.6 M2.6 0 H6.6 M0 -6.6 V-2.6 M0 2.6 V6.6"/>',
+    pixels: '<rect x="-5.6" y="-5.6" width="4.8" height="4.8" rx="1"/><rect x="0.8" y="-5.6" width="4.8" height="4.8" rx="1"/><rect x="-5.6" y="0.8" width="4.8" height="4.8" rx="1"/><rect x="0.8" y="0.8" width="4.8" height="4.8" rx="1"/>',
+    bars: '<path d="M-5 5 V0 M-1.7 5 V-4 M1.7 5 V-1.5 M5 5 V-5.5"/>',
+    clock: '<circle r="5.6"/><path d="M0 -3.2 V0 L2.6 1.6"/>'
+  };
+  function gl(list) { return list.map(function (n) { return ['g:' + n, n.replace(/_/g, ' ')]; }); }
+  var ICON_GROUPS = [
+    { g: '', items: [['none','No icon']] },
+    { g: 'Simple line icons', items: [['atom','Atom'],['wave','Wave'],['spectrum','Spectrum'],['scope','Oscilloscope'],['laser','Laser and lens'],['flask','Flask'],['camera','Camera'],['thermo','Thermometer'],['magnet','Magnet'],['gear','Gear'],['target','Crosshair'],['pixels','Pixels'],['bars','Bars'],['clock','Clock']] },
+    { g: 'Google icons: science and experiment', items: gl(['science','experiment','labs','lab_research','thermostat','monitoring','sensors','speed','ssid_chart','graphic_eq']) },
+    { g: 'Google icons: biotech', items: gl(['biotech','genetics','microbiology','vaccines','medication','ecg_heart','monitor_heart','psychology','coronavirus','bloodtype']) },
+    { g: 'Google icons: build and construction', items: gl(['construction','build','handyman','engineering','hardware','architecture','precision_manufacturing','carpenter','plumbing','electrical_services','home_repair_service','factory','foundation']) },
+    { g: 'Google icons: electronics and DAQ', items: gl(['memory','developer_board','cable','hub','tune','settings','bolt','electric_bolt']) },
+    { g: 'Other', items: [['font','Any Google icon (type its name)']] }
+  ];
+  function optsHtml(groups) {
+    return groups.map(function (gr) {
+      var o = gr.items.map(function (v) { return '<option value="' + v[0] + '">' + v[1] + '</option>'; }).join('');
+      return gr.g ? '<optgroup label="' + gr.g + '">' + o + '</optgroup>' : o;
+    }).join('');
+  }
+  var TILE_LABELS = [['tl','Top left'],['tr','Top right'],['bl','Bottom left'],['br','Bottom right']];
+  function tileIconsHtml() {
+    return TILE_LABELS.map(function (t) {
+      return '<div class="ti"><label for="g_' + t[0] + '">' + t[1] + '</label><select id="g_' + t[0] + '">' + optsHtml(ICON_GROUPS) + '</select><input type="text" id="n_' + t[0] + '" placeholder="Google icon name, e.g. biotech" maxlength="40" aria-label="' + t[1] + ' Google icon name" hidden></div>';
+    }).join('') + '<p class="note">Pick which tiles get an icon: leave the others on "No icon". Google icon names are listed at fonts.google.com/icons.</p>';
+  }
+  var P = {
+    c1: { tl:'#306998', tr:'#4B8BBE', bl:'#FFE873', br:'#FFD43B', curve:'#FFD43B' },
+    c2: { tl:'#306998', tr:'#2F8FE0', bl:'#FFBE0B', br:'#FFD43B', curve:'#FFD43B' },
+    c3: { tl:'#306998', tr:'#17A2B8', bl:'#FFB000', br:'#FFD43B', curve:'#FFD43B' },
+    c4: { tl:'#306998', tr:'#1FB5A8', bl:'#FF9F1C', br:'#FFD43B', curve:'#FFD43B' }
+  };
+  var MAT = false; /* true once Google's icon font has loaded; until then Google icons show a dashed placeholder */
+  var NOI = { g_tl:'none', g_tr:'none', g_bl:'none', g_br:'none' };
+  var LAYOUTS = [['grid','Grid'],['orbit','Orbit'],['cross','Cross'],['dial','Dial'],['finder','Viewfinder']];
+  var LAYOUT_DEF = {
+    cross:  { nGap:2.5, nTile:25, nR:7, nScreen:34, nScreenR:9 },
+    dial:   { nGap:3, nR:6, nScreen:36 },
+    finder: { nGap:12, nTile:30, nScreen:48, nScreenR:12 },
+    hex:    { nGap:2.5, nTile:34, nR:3, nScreen:38 },
+    iso:    { nGap:3, nR:10, nScreen:34, nScreenR:10, depth:5, lift:5 }
+  };
+  var USED = {
+    cross:  ['nGap','nTile','nR','nScreen','nScreenR'],
+    dial:   ['nGap','nR','nScreen'],
+    finder: ['nGap','nTile','nScreen','nScreenR'],
+    hex:    ['nGap','nTile','nR','nScreen'],
+    iso:    ['nGap','nR','nScreen','nScreenR','depth','lift']
+  };
+  var LABELS = {
+    cross:  { nGap:'Gap to screen', nTile:'Tile size', nR:'Tile corner radius', nScreen:'Screen size', nScreenR:'Screen corner radius' },
+    dial:   { nGap:'Gap between pieces', nR:'Piece corner radius', nScreen:'Screen diameter' },
+    finder: { nGap:'Bracket thickness', nTile:'Bracket length', nScreen:'Screen size', nScreenR:'Screen corner radius' },
+    hex:    { nGap:'Gap', nTile:'Tile size', nR:'Corner rounding', nScreen:'Screen size' },
+    iso:    { nGap:'Gap between tiles', nR:'Tile corner radius', nScreen:'Screen size', nScreenR:'Screen corner radius', depth:'Thickness', lift:'Screen height' }
+  };
+  function T(id, label, a, pal) { return { id: id, label: label, s: Object.assign({}, NOI, pal, LAYOUT_DEF[a.layout] || {}, a) }; }
+  var TEMPLATES = [
+    T('a5', 'Classic spaced', { gap:8, screenSize:46, screenR:14, ring:4, sign:'twolobe' }, P.c1),
+    T('docked', 'Docked', { sign:'twolobe' }, P.c2),
+    T('plug', 'Plug-in tabs', { link:'four', screenSize:50, screenR:15, sign:'twolobe' }, P.c2),
+    T('wired', 'Wired out', { link:'out', sign:'twolobe' }, P.c4),
+    T('peak', 'Single peak', { gap:8, screenSize:46, screenR:14, ring:4, sign:'peak' }, P.c1),
+    T('lab', 'Lab bench', { sign:'twolobe', g_tl:'atom', g_tr:'spectrum', g_bl:'laser', g_br:'scope' }, P.c3),
+    T('bio', 'Biotech', { sign:'sine', g_tl:'g:biotech', g_tr:'g:genetics', g_bl:'g:microbiology', g_br:'g:vaccines' }, P.c4),
+    T('build', 'Build and construction', { sign:'pulse', g_tl:'g:construction', g_tr:'g:build', g_bl:'g:handyman', g_br:'g:engineering' }, P.c3),
+    T('orbit', 'Orbit', { layout:'orbit', sign:'peak' }, P.c1),
+    T('orbitlab', 'Orbit lab', { layout:'orbit', sign:'twolobe', g_tl:'atom', g_tr:'spectrum', g_bl:'laser', g_br:'scope' }, P.c3),
+    T('cross', 'Cross', { layout:'cross', sign:'twolobe' }, P.c2),
+    T('dial', 'Dial', { layout:'dial', sign:'twolobe' }, P.c1),
+    T('finder', 'Viewfinder', { layout:'finder', sign:'peak' }, P.c3)
+  ];
+  var NOICON = false;
+  function glyphInner(k, name) {
+    if (NOICON || !k || k === 'none') return '';
+    if (GL[k]) return GL[k];
+    var n = k === 'font' ? name : k.indexOf('g:') === 0 ? k.slice(2) : '';
+    n = (n || '').replace(/[^a-z0-9_]/gi, '').toLowerCase();
+    if (!n) return '';
+    if (!MAT) return '<rect x="-5.5" y="-5.5" width="11" height="11" rx="2.5" stroke-dasharray="2.2 2.2"/>';
+    return '<text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-family="\'Material Symbols Outlined\'" font-size="16.8" fill="currentColor" stroke="none">' + n + '</text>';
+  }
+  var FONTS = ['Poppins','Montserrat','Space Grotesk','Nunito','Outfit','Raleway','Lexend','Inter','JetBrains Mono'];
+  var S = Object.assign({}, DEF);
+  var BG = 'light';
+
+  var SCHEMA = [
+    { title:'Tiles', items:[
+      ['tl','Top left','color'],['tr','Top right','color'],['bl','Bottom left','color'],['br','Bottom right','color'],
+      ['gap','Gap between tiles','range',0,14,0.5],['tileR','Tile corner radius','range',0,23,0.5]] },
+    { title:'Screen', items:[
+      ['screen','Screen color','color'],
+      ['screenSize','Screen size','range',30,60,1],['screenR','Screen corner radius','range',3,30,0.5],
+      ['ring','Cut-out around screen','range',0,7,0.2]] },
+    { title:'Orbit ring and tiles', lay:'orbit', items:[
+      ['orbitR','Ring radius','range',28,42,0.5],['ringW','Ring thickness','range',0.5,6,0.1],['ringColor','Ring color','color'],
+      ['oGap','Gap around tiles (degrees)','range',0,20,1],['oTile','Tile size','range',14,30,1],['oTileR','Tile corner radius','range',0,15,0.5],
+      ['oScreen','Screen radius','range',12,28,1]] },
+    { title:'Layout shape', lay:'cross dial finder hex iso', items:[
+      ['nGap','Gap','range',0,14,0.5],['nTile','Tile size','range',10,40,1],['nR','Corner radius','range',0,14,0.5],
+      ['nScreen','Screen size','range',20,60,1],['nScreenR','Screen corner radius','range',0,30,0.5],
+      ['depth','Thickness','range',0,12,0.5],['lift','Screen height','range',0,14,0.5]] },
+    { title:'Signal', items:[
+      ['curve','Signal color','color'],['sw','Line thickness','range',1.5,6,0.1],
+      ['amp','Height','range',0.3,1.25,0.05],['freq','Frequency / count','range',1,6,0.5],['damp','Damping','range',0,1,0.05]] },
+    { title:'Name (PyMoDAQ lettering)', items:[
+      ['font','Font','select'],['weight','Weight','range',500,800,100],
+      ['inkLight','Letters on light','color'],['inkDark','Letters on dark','color'],
+      ['moFollow','"Mo" follows the top-right tile','check'],['mo','"Mo" color','color']] },
+    { title:'Tile icons (large sizes only)', custom:true, items:[
+      ['iconPos','Icon position','select',[['diag','Centered on the corner'],['side','Beside the screen']]],['iconSize','Icon size','range',8,26,0.5],['iconColor','Icon color','color'],
+      ['iconW','Line thickness (line icons)','range',1,2.6,0.1],['iconMin','Show icons from (px)','range',40,160,8]] }
+  ];
+
+  function f(n) { return +n.toFixed(2); }
+  function smooth(p) {
+    var d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
+    for (var i = 0; i < p.length - 1; i++) {
+      var a = p[Math.max(0,i-1)], b = p[i], c = p[i+1], e = p[Math.min(p.length-1,i+2)];
+      d += ' C' + f(b[0]+(c[0]-a[0])/6) + ' ' + f(b[1]+(c[1]-a[1])/6) + ' ' + f(c[0]-(e[0]-b[0])/6) + ' ' + f(c[1]-(e[1]-b[1])/6) + ' ' + f(c[0]) + ' ' + f(c[1]);
+    }
+    return d;
+  }
+  function sample(n, fn, x0, W, cy, H) {
+    var p = [];
+    for (var i = 0; i <= n; i++) { var t = i / n; p.push([x0 + W * t, cy - H * fn(t)]); }
+    return p;
+  }
+  function gauss(t, c, w) { return Math.exp(-Math.pow((t - c) / w, 2)); }
+
+  function signSvg(st) {
+    var s = sEff(st), W = s * 0.82, H = s * 0.64 * st.amp, x0 = 50 - W / 2, cy = 50;
+    var col = st.curve, sw = st.sw, k = st.sign, out = '';
+    var stroke = 'fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"';
+    if (k === 'twolobe') {
+      var P = [[31,56],[35,56],[37,36],[41,36],[46,36],[47,64],[52,64],[57,64],[58,47],[62,47],[65,47],[66,56],[69,56]];
+      var kx = W / 38, ky = st.amp;
+      var q = P.map(function (a) { return [50 + (a[0]-50)*kx, 50 + (a[1]-50)*ky]; });
+      var d = 'M' + f(q[0][0]) + ' ' + f(q[0][1]);
+      for (var i = 1; i < q.length; i += 3) d += ' C' + f(q[i][0]) + ' ' + f(q[i][1]) + ' ' + f(q[i+1][0]) + ' ' + f(q[i+1][1]) + ' ' + f(q[i+2][0]) + ' ' + f(q[i+2][1]);
+      out = '<path d="' + d + '" ' + stroke + '/>';
+    } else if (k === 'peak') {
+      out = '<path d="' + smooth(sample(48, function (t) { return -0.35 + 0.95 * gauss(t, .5, .13); }, x0, W, cy, H)) + '" ' + stroke + '/>';
+    } else if (k === 'damped') {
+      out = '<path d="' + smooth(sample(90, function (t) { return 0.5 * Math.sin(2*Math.PI*st.freq*t) * Math.exp(-st.damp*3.2*t) * (1 + 0.5*(1-t)); }, x0, W, cy, H * 0.95)) + '" ' + stroke + '/>';
+    } else if (k === 'sine') {
+      out = '<path d="' + smooth(sample(70, function (t) { return 0.5 * Math.sin(2*Math.PI*st.freq*t); }, x0, W, cy, H)) + '" ' + stroke + '/>';
+    } else if (k === 'pulse') {
+      var n = Math.max(1, Math.round(st.freq)), hi = cy - H*0.4, lo = cy + H*0.4, w = W / (n*2), d2 = 'M' + f(x0) + ' ' + f(lo);
+      for (var j = 0; j < n; j++) { var xa = x0 + j*2*w; d2 += ' L' + f(xa+w*0.25) + ' ' + f(lo) + ' L' + f(xa+w*0.25) + ' ' + f(hi) + ' L' + f(xa+w*1.25) + ' ' + f(hi) + ' L' + f(xa+w*1.25) + ' ' + f(lo) + ' L' + f(xa+w*2) + ' ' + f(lo); }
+      out = '<path d="' + d2 + '" ' + stroke + '/>';
+    } else if (k === 'spectrum') {
+      out = '<path d="' + smooth(sample(70, function (t) { return -0.4 + 1.0*gauss(t,.33,.07) + 0.62*gauss(t,.7,.09); }, x0, W, cy, H)) + '" ' + stroke + '/>';
+    } else if (k === 'bars') {
+      var hs = [0.45,0.85,0.6,1,0.7,0.9,0.5,0.75,0.4], nb = Math.max(3, Math.min(9, Math.round(st.freq*1.5))), bw = sw*1.3, step = (W - bw) / (nb - 1), base = cy + H*0.5;
+      for (var m = 0; m < nb; m++) { var bx = x0 + bw/2 + m*step, bh = H*hs[m]; out += '<line x1="' + f(bx) + '" y1="' + f(base) + '" x2="' + f(bx) + '" y2="' + f(base-bh) + '" stroke="' + col + '" stroke-width="' + f(bw) + '" stroke-linecap="round"/>'; }
+    } else if (k === 'map') {
+      var cs = s * 0.19, g = s * 0.045, tot = 3*cs + 2*g, op = [0.35,0.7,1,0.6,1,0.5,1,0.45,0.8];
+      for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) out += '<rect x="' + f(50 - tot/2 + c*(cs+g)) + '" y="' + f(50 - tot/2 + r*(cs+g)) + '" width="' + f(cs) + '" height="' + f(cs) + '" rx="' + f(Math.min(2.4, cs/3)) + '" fill="' + col + '" opacity="' + op[r*3+c] + '"/>';
+    }
+    return out;
+  }
+
+  function linkSvg(st, sx, sy) {
+    if (st.link === 'none') return '';
+    var r = st.screenR, s = st.screenSize, o = '';
+    var corners = { tl:[sx+r, sy+r, -1, -1], tr:[sx+s-r, sy+r, 1, -1], bl:[sx+r, sy+s-r, -1, 1], br:[sx+s-r, sy+s-r, 1, 1] };
+    var use = st.link === 'four' ? ['tl','tr','bl','br'] : st.link === 'two' ? ['tl','br'] : ['tr','bl'];
+    use.forEach(function (key) {
+      var c = corners[key], dx = c[2] * 0.7071, dy = c[3] * 0.7071, px = c[0] + r*dx, py = c[1] + r*dy, tc = st[key];
+      if (st.link === 'out') {
+        var ex = px + dx*10, ey = py + dy*10;
+        o += '<line x1="' + f(px) + '" y1="' + f(py) + '" x2="' + f(ex) + '" y2="' + f(ey) + '" stroke="' + st.screen + '" stroke-width="1.8" stroke-linecap="round"/><circle cx="' + f(ex) + '" cy="' + f(ey) + '" r="3" fill="' + st.screen + '"/>';
+      } else {
+        o += '<line x1="' + f(px) + '" y1="' + f(py) + '" x2="' + f(px + dx*6) + '" y2="' + f(py + dy*6) + '" stroke="' + tc + '" stroke-width="3.4" stroke-linecap="round"/><circle cx="' + f(px) + '" cy="' + f(py) + '" r="4.4" fill="' + tc + '" stroke="' + st.screen + '" stroke-width="1.6"/>';
+      }
+    });
+    return o;
+  }
+
+  function iconsSvg(st, x1, x2, t, sx, s, extra) {
+    if (extra && extra.px != null && extra.px < st.iconMin) return '';
+    var ring = st.ring, rs = sx + s + ring, availL = sx - ring - x1, availR = x2 + t - rs, o = '';
+    var gsL = st.iconSize, gsR = st.iconSize;
+    var tr = Math.min(st.tileR, t / 2), q = 0.293, rr = st.screenR + ring;
+    var lo = (x1 + q * tr + sx - ring + q * rr) / 2, hi = (x2 + t - q * tr + rs - q * rr) / 2;
+    var cxL = x1 + availL / 2, cxR = rs + availR / 2, yTop = x1 + t - 11, yBot = x2 + 11;
+    var P = st.iconPos === 'side' ? [['tl', cxL, yTop, gsL], ['tr', cxR, yTop, gsR], ['bl', cxL, yBot, gsL], ['br', cxR, yBot, gsR]] : [['tl', lo, lo, gsL], ['tr', hi, lo, gsR], ['bl', lo, hi, gsL], ['br', hi, hi, gsR]];
+    P.forEach(function (a) {
+      var k = st['g_' + a[0]], inner = glyphInner(k, st['n_' + a[0]]); if (!inner) return;
+      var sc = a[3] / 14;
+      o += '<g transform="translate(' + f(a[1]) + ' ' + f(a[2]) + ') scale(' + f(sc) + ')" color="' + st.iconColor + '" fill="none" stroke="currentColor" stroke-width="' + f(st.iconW / sc) + '" stroke-linecap="round" stroke-linejoin="round">' + inner + '</g>';
+    });
+    return o;
+  }
+
+  function iconG(k, name, cx, cy, size, st, color) {
+    var inner = glyphInner(k, name); if (!inner) return '';
+    var sc = size / 14;
+    return '<g transform="translate(' + f(cx) + ' ' + f(cy) + ') scale(' + f(sc) + ')" color="' + color + '" fill="none" stroke="currentColor" stroke-width="' + f(st.iconW / sc) + '" stroke-linecap="round" stroke-linejoin="round">' + inner + '</g>';
+  }
+
+  /* Orbit layout: a round screen, four small tiles at the compass points, a ring with gaps */
+  function orbitSvg(st, uid, extra) {
+    var R = st.orbitR, t = st.oTile, tr = Math.min(st.oTileR, t / 2), c = 50, d = '', body = '';
+    var showIcons = !(extra && extra.px != null && extra.px < st.iconMin);
+    var deg = 180 / Math.PI, half = Math.asin(Math.min(1, (t / 2) / R)) * deg, cap = (st.ringW / 2) / R * deg;
+    var a0 = half + st.oGap + cap, a1 = 90 - a0;
+    if (a1 > a0) for (var q = 0; q < 4; q++) {
+      var p0 = (q * 90 + a0) / deg, p1 = (q * 90 + a1) / deg;
+      d += 'M' + f(c + R * Math.cos(p0)) + ' ' + f(c + R * Math.sin(p0)) + ' A' + R + ' ' + R + ' 0 0 1 ' + f(c + R * Math.cos(p1)) + ' ' + f(c + R * Math.sin(p1)) + ' ';
+    }
+    if (d) body += '<path d="' + d + '" fill="none" stroke="' + st.ringColor + '" stroke-width="' + st.ringW + '" stroke-linecap="round"/>';
+    var tiles = [['tl', c, c - R], ['tr', c + R, c], ['bl', c - R, c], ['br', c, c + R]], top = '';
+    tiles.forEach(function (a) {
+      var col = st[a[0]], dark = lum(col) < 0.25;
+      body += '<rect' + tg(a[0], a[1], a[2]) + ' x="' + f(a[1] - t / 2) + '" y="' + f(a[2] - t / 2) + '" width="' + t + '" height="' + t + '" rx="' + f(tr) + '" fill="' + col + '"/>';
+      var has = showIcons && glyphInner(st['g_' + a[0]], st['n_' + a[0]]);
+      if (has) top += iconG(st['g_' + a[0]], st['n_' + a[0]], a[1], a[2], Math.min(st.iconSize, t - 4), st, dark ? '#FFFFFF' : st.iconColor);
+      else if (st.dots && (a[0] === 'tl' || a[0] === 'br')) top += '<circle cx="' + f(a[1]) + '" cy="' + f(a[2]) + '" r="2.6" fill="' + (dark ? '#FFFFFF' : st.screen) + '"/>';
+    });
+    body += dec(top) + ss('<circle cx="50" cy="50" r="' + st.oScreen + '" fill="' + st.screen + '"/>', st);
+    var attrs = extra && extra.plain ? ' xmlns="http://www.w3.org/2000/svg"' : '';
+    return '<svg viewBox="0 0 100 100"' + attrs + ' aria-hidden="true">' + body + '</svg>';
+  }
+
+  var AN = null;
+  function tg(k, cx, cy) { if (!AN) return ''; AN.tiles[k] = { cx: cx, cy: cy }; return ' class="tile k-' + k + '"'; }
+  function ss(scr, st) { var sg = signSvg(st); return AN ? '<g class="scr">' + scr + '<g class="sig">' + sg + '</g></g>' : scr + sg; }
+  function dec(x) { return AN && x ? '<g class="deco">' + x + '</g>' : x; }
+  function sEff(st) {
+    switch (st.layout) {
+      case 'orbit': return st.oScreen * 1.72;
+      case 'cross': case 'finder': case 'iso': return st.nScreen;
+      case 'dial': return st.nScreen * 0.86;
+      case 'hex': return st.nScreen * 0.9;
+      default: return st.screenSize;
+    }
+  }
+  function wrap(body, extra) { var a = extra && extra.plain ? ' xmlns="http://www.w3.org/2000/svg"' : ''; return '<svg viewBox="0 0 100 100"' + a + ' aria-hidden="true">' + body + '</svg>'; }
+  function rnd(col, r) { return 'fill="' + col + '" stroke="' + col + '" stroke-width="' + f(2 * r) + '" stroke-linejoin="round"'; }
+  function mix(hex, to, a) {
+    var o = '#';
+    for (var i = 1; i < 7; i += 2) { var c = parseInt(hex.substr(i, 2), 16), d = parseInt(to.substr(i, 2), 16); o += ('0' + Math.round(c + (d - c) * a).toString(16)).slice(-2); }
+    return o.toUpperCase();
+  }
+  function marks(st, list, size, extra, dotR) {
+    var show = !(extra && extra.px != null && extra.px < st.iconMin), o = '';
+    list.forEach(function (a) {
+      var dark = lum(a.col) < 0.25, k = st['g_' + a.key], n = st['n_' + a.key];
+      if (show && glyphInner(k, n)) o += iconG(k, n, a.cx, a.cy, Math.min(st.iconSize, size), st, dark ? '#FFFFFF' : st.iconColor);
+      else if (st.dots && (a.key === 'tl' || a.key === 'br')) o += '<circle cx="' + f(a.cx) + '" cy="' + f(a.cy) + '" r="' + dotR + '" fill="' + (dark ? '#FFFFFF' : st.screen) + '"/>';
+    });
+    return o;
+  }
+
+  /* Cross: four tiles touch the screen at the compass points */
+  function crossSvg(st, uid, extra) {
+    var ps = st.nScreen, g = st.nGap, t = st.nTile, tr = Math.min(st.nR, t / 2), h = ps / 2, o = '', L = [];
+    [['tl', 50 - t / 2, 50 - h - g - t], ['tr', 50 + h + g, 50 - t / 2], ['bl', 50 - h - g - t, 50 - t / 2], ['br', 50 - t / 2, 50 + h + g]].forEach(function (a) {
+      o += '<rect' + tg(a[0], a[1] + t / 2, a[2] + t / 2) + ' x="' + f(a[1]) + '" y="' + f(a[2]) + '" width="' + t + '" height="' + t + '" rx="' + f(tr) + '" fill="' + st[a[0]] + '"/>';
+      L.push({ key: a[0], cx: a[1] + t / 2, cy: a[2] + t / 2, col: st[a[0]] });
+    });
+    o += ss('<rect x="' + f(50 - h) + '" y="' + f(50 - h) + '" width="' + ps + '" height="' + ps + '" rx="' + st.nScreenR + '" fill="' + st.screen + '"/>', st) + dec(marks(st, L, t - 5, extra, 2.6));
+    return wrap(o, extra);
+  }
+
+  /* Dial: four quarter pieces around a round screen */
+  function dialSvg(st, uid, extra) {
+    var g = st.nGap, r = Math.min(st.nR, 12), rs = st.nScreen / 2, off = g / 2 + r, Rp = 46 - g / 2 - 2 * r, pieces = '', L = [];
+    var mask = '<mask id="m' + uid + '" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="50" r="' + f(rs + g) + '" fill="#000"/></mask>';
+    var dd = (rs + g + 46) / 2 * 0.95 / 1.4142;
+    [['tl', -1, -1], ['tr', 1, -1], ['bl', -1, 1], ['br', 1, 1]].forEach(function (a) {
+      var cx = 50 + a[1] * off, cy = 50 + a[2] * off;
+      pieces += '<path' + tg(a[0], 50 + a[1] * dd, 50 + a[2] * dd) + ' d="M' + f(cx) + ' ' + f(cy) + ' L' + f(cx + a[1] * Rp) + ' ' + f(cy) + ' A' + f(Rp) + ' ' + f(Rp) + ' 0 0 ' + (a[1] * a[2] > 0 ? 1 : 0) + ' ' + f(cx) + ' ' + f(cy + a[2] * Rp) + ' Z" ' + rnd(st[a[0]], r) + '/>';
+      L.push({ key: a[0], cx: 50 + a[1] * (dd + g / 2), cy: 50 + a[2] * (dd + g / 2), col: st[a[0]] });
+    });
+    return wrap('<defs>' + mask + '</defs><g mask="url(#m' + uid + ')">' + pieces + '</g>' + ss('<circle cx="50" cy="50" r="' + f(rs) + '" fill="' + st.screen + '"/>', st) + dec(marks(st, L, 17, extra, 3)), extra);
+  }
+
+  /* Viewfinder: four corner brackets around a square screen */
+  function finderSvg(st, uid, extra) {
+    var H = 46, w = st.nGap, La = Math.max(st.nTile, w + 2), ps = st.nScreen, o = '', L = [];
+    [['tl', -1, -1], ['tr', 1, -1], ['bl', -1, 1], ['br', 1, 1]].forEach(function (a) {
+      var px = 50 + a[1] * (H - w / 2), py = 50 + a[2] * (H - w / 2), ex = 50 + a[1] * (H - La + w / 2), ey = 50 + a[2] * (H - La + w / 2);
+      o += '<path' + tg(a[0], px, py) + ' d="M' + f(ex) + ' ' + f(py) + ' L' + f(px) + ' ' + f(py) + ' L' + f(px) + ' ' + f(ey) + '" fill="none" stroke="' + st[a[0]] + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/>';
+      L.push({ key: a[0], cx: px, cy: py, col: st[a[0]] });
+    });
+    o += ss('<rect x="' + f(50 - ps / 2) + '" y="' + f(50 - ps / 2) + '" width="' + ps + '" height="' + ps + '" rx="' + st.nScreenR + '" fill="' + st.screen + '"/>', st) + dec(marks(st, L, Math.max(5, w - 2), extra, Math.max(1.6, w * 0.2)));
+    return wrap(o, extra);
+  }
+
+  /* Hexagons: a hexagonal screen with four hexagonal tiles */
+  function hexSvg(st, uid, extra) {
+    var Rs = st.nScreen / 2, rt = st.nTile / 2, g = st.nGap, rr = Math.min(st.nR, Math.min(Rs, rt) * 0.5), D = 0.866 * (Rs + rt) + g, o = '', L = [];
+    function hex(cx, cy, R, col) {
+      var Ri = R - rr / 0.866, d = '';
+      for (var k = 0; k < 6; k++) { var a = k * Math.PI / 3; d += (k ? 'L' : 'M') + f(cx + Ri * Math.cos(a)) + ' ' + f(cy + Ri * Math.sin(a)); }
+      return '<path d="' + d + 'Z" ' + rnd(col, rr) + '/>';
+    }
+    [['tl', 210], ['tr', 330], ['bl', 150], ['br', 30]].forEach(function (a) {
+      var th = a[1] * Math.PI / 180, cx = 50 + D * Math.cos(th), cy = 50 + D * Math.sin(th);
+      o += hex(cx, cy, rt, st[a[0]]); L.push({ key: a[0], cx: cx, cy: cy, col: st[a[0]] });
+    });
+    o += hex(50, 50, Rs, st.screen) + signSvg(st) + marks(st, L, rt * 1.3, extra, 2.6);
+    return wrap(o, extra);
+  }
+
+  /* Isometric: the grid seen at an angle, with the screen floating above it */
+  function isoSvg(st, uid, extra) {
+    var g = st.nGap, t = (92 - g) / 2, x1 = 50 - g / 2 - t, x2 = 50 + g / 2, tr = Math.min(st.nR, t / 2), s = st.nScreen, sx = 50 - s / 2;
+    var k = 0.56, cy0 = 50 + (st.lift - st.depth) / 2, o = '', d;
+    function layer(content, dy) { return '<g transform="translate(50 ' + f(cy0 + dy) + ') scale(' + k + ') matrix(0.866 0.5 -0.866 0.5 0 0) translate(-50 -50)">' + content + '</g>'; }
+    var T = [['tl', x1, x1], ['tr', x2, x1], ['bl', x1, x2], ['br', x2, x2]];
+    function tiles(dark) {
+      return T.map(function (a) { return '<rect x="' + f(a[1]) + '" y="' + f(a[2]) + '" width="' + f(t) + '" height="' + f(t) + '" rx="' + f(tr) + '" fill="' + (dark ? mix(st[a[0]], '#000000', 0.3) : st[a[0]]) + '"/>'; }).join('');
+    }
+    for (d = st.depth; d > 0; d -= 0.5) o += layer(tiles(true), d);
+    var st2 = Object.assign({}, st, { iconSize: st.iconSize / k * 0.8, iconW: st.iconW / k * 0.8 });
+    var L = T.map(function (a) { return { key: a[0], cx: a[1] < 50 ? x1 + 14 : x2 + t - 14, cy: a[2] < 50 ? x1 + 14 : x2 + t - 14, col: st[a[0]] }; });
+    o += layer(tiles(false) + marks(st2, L, t - 14, extra, 4.2), 0);
+    function rect(col) { return '<rect x="' + f(sx) + '" y="' + f(sx) + '" width="' + s + '" height="' + s + '" rx="' + st.nScreenR + '" fill="' + col + '"/>'; }
+    for (d = st.depth; d > 0; d -= 0.5) o += layer(rect(mix(st.screen, '#FFFFFF', 0.22)), -st.lift + d);
+    o += layer(rect(st.screen) + signSvg(Object.assign({}, st, { sw: st.sw / k * 0.8 })), -st.lift);
+    return wrap(o, extra);
+  }
+
+  var LAYOUT_FN = { orbit: orbitSvg, cross: crossSvg, dial: dialSvg, finder: finderSvg, hex: hexSvg, iso: isoSvg };
+
+  function logoSvg(st, uid, extra) {
+    var prev = AN, pn = NOICON; AN = extra && extra.anim ? extra.anim : null; NOICON = st.icons === false;
+    try { return logoSvg0(st, uid, extra); } finally { AN = prev; NOICON = pn; }
+  }
+  function logoSvg0(st, uid, extra) {
+    if (LAYOUT_FN[st.layout]) return LAYOUT_FN[st.layout](st, uid, extra);
+    var g = st.gap, t = (92 - g) / 2, x1 = 50 - g/2 - t, x2 = 50 + g/2, tr = Math.min(st.tileR, t/2);
+    var s = st.screenSize, sx = 50 - s/2, ring = st.ring;
+    var tiles = [[x1,x1,st.tl],[x2,x1,st.tr],[x1,x2,st.bl],[x2,x2,st.br]].map(function (a, i) {
+      return '<rect' + tg(['tl','tr','bl','br'][i], a[0] + t / 2, a[1] + t / 2) + ' x="' + f(a[0]) + '" y="' + f(a[1]) + '" width="' + f(t) + '" height="' + f(t) + '" rx="' + f(tr) + '" fill="' + a[2] + '"/>';
+    }).join('');
+    var iconsOn = !(extra && extra.px != null && extra.px < st.iconMin) && st.iconPos !== 'side';
+    var dots = '';
+    if (st.dots) {
+      if (!(iconsOn && glyphInner(st.g_tl, st.n_tl))) dots += '<circle cx="' + f(x1+11) + '" cy="' + f(x1+11) + '" r="3.2" fill="' + st.screen + '"/>';
+      if (!(iconsOn && glyphInner(st.g_br, st.n_br))) dots += '<circle cx="' + f(x2+t-11) + '" cy="' + f(x2+t-11) + '" r="3.2" fill="' + st.screen + '"/>';
+    }
+    var mask = '<mask id="m' + uid + '" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/><rect x="' + f(sx-ring) + '" y="' + f(sx-ring) + '" width="' + f(s+2*ring) + '" height="' + f(s+2*ring) + '" rx="' + f(st.screenR+ring) + '" fill="#000"/></mask>';
+    var scr = '<rect x="' + f(sx) + '" y="' + f(sx) + '" width="' + s + '" height="' + s + '" rx="' + st.screenR + '" fill="' + st.screen + '"/>';
+    var body = '<defs>' + mask + '</defs><g mask="url(#m' + uid + ')">' + tiles + dec(iconsSvg(st, x1, x2, t, sx, s, extra) + dots) + '</g>' + ss(scr, st) + linkSvg(st, sx, sx);
+    var attrs = extra && extra.plain ? ' xmlns="http://www.w3.org/2000/svg"' : '';
+    return '<svg viewBox="0 0 100 100"' + attrs + ' aria-hidden="true">' + body + '</svg>';
+  }
+
+  function nest(svg, x, y, w) { return svg.replace('<svg viewBox="0 0 100 100"', '<svg x="' + x + '" y="' + y + '" width="' + w + '" height="' + w + '" viewBox="0 0 100 100"'); }
+  function nameText(st, x, y, size, ink) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" font-family="\'' + st.font + '\', Arial, sans-serif" font-weight="' + st.weight + '" fill="' + ink + '">Py<tspan fill="' + (st.moFollow ? st.tr : st.mo) + '">Mo</tspan>DAQ</text>';
+  }
+  function splashSvg(st, id, plain, anim) {
+    var A = anim ? 1 : 0;
+    var xmlns = plain ? ' xmlns="http://www.w3.org/2000/svg"' : '';
+    return '<svg viewBox="0 0 816 400"' + xmlns + ' role="img" aria-label="Splash screen"><rect width="816" height="400" fill="#0B1F33"/>' +
+      '<path' + (A ? ' class="sp-axes"' : '') + ' d="M28 371 V27 M18 43 L28 22 L37 43 M28 371 H778 M759 361 L783 371 L759 380" fill="none" stroke="#DCE8F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>' +
+      '<path' + (A ? ' class="sp-curve" pathLength="1"' : '') + ' d="M56 181 C62 127 73 68 84 68 C118 68 125 346 159 346 C192 346 199 195 231 195 C268 195 277 275 314 275 C345 275 352 231 382 231 C414 231 422 256 454 256 C482 256 489 241 517 241 C549 241 557 249 589 249 C621 249 629 246 661 246 C716 246 728 248 784 248" fill="none" stroke="' + st.curve + '" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      nest(logoSvg(st, id, A ? { px: 89, anim: anim } : { px: 89 }), 171, 29, 89).replace(' aria-hidden="true"', '') +
+      (A ? '<g class="sp-name">' : '') + nameText(st, 279, 103, 67, st.inkDark) + (A ? '</g>' : '') +
+      '<text' + (A ? ' class="sp-tag"' : '') + ' x="171" y="153" font-size="29" font-family="Inter, Arial, sans-serif" fill="#DCE8F5">Modular Data Acquisition with Python</text></svg>';
+  }
+  function lockupSvg(st, dark, id, plain) {
+    var xmlns = plain ? ' xmlns="http://www.w3.org/2000/svg"' : '';
+    return '<svg viewBox="0 0 660 188"' + xmlns + ' role="img" aria-label="Logo with name, ' + (dark ? 'dark' : 'light') + '"><rect width="660" height="188" fill="' + (dark ? '#0B1F33' : '#FFFFFF') + '"/>' +
+      nest(logoSvg(st, id, { px: 120 }), 40, 34, 120).replace(' aria-hidden="true"', '') +
+      nameText(st, 176, 112, 64, dark ? st.inkDark : st.inkLight) + '</svg>';
+  }
+
+  /* ---------- UI ---------- */
+  var panel = document.getElementById('panel');
+  var uidN = 0;
+  function uid() { return 'u' + (++uidN); }
+
+  function build() {
+    var h = '';
+    h += '<section class="grp"><h2>Starting templates</h2><div class="opts" id="tpls"></div><p class="note">Pick one, then tune it. Choosing a template replaces your current settings.</p></section>';
+    h += '<section class="grp"><h2>Layout</h2><div class="opts" id="layouts"></div><div class="check"><input type="checkbox" id="c-icons" checked><label for="c-icons">Show tile icons</label></div></section>';
+    h += '<section class="grp"><h2>Palette</h2><div class="opts" id="pals">' + PALS.map(function (p, i) {
+      return '<button type="button" class="opt" data-pal="' + i + '" aria-pressed="false"><span class="pal"><i style="background:' + p[1] + '"></i><i style="background:' + p[2] + '"></i><i style="background:' + p[3] + '"></i><i style="background:' + p[4] + '"></i></span>' + p[0] + '</button>';
+    }).join('') + '</div></section>';
+    h += '<section class="grp"><h2>Sign inside the screen</h2><div class="opts" id="signs"></div></section>';
+    h += '<section class="grp" data-lay="grid"><h2>How tiles meet the screen</h2><div class="opts" id="links"></div><div class="check"><input type="checkbox" id="c-dots" checked><label for="c-dots">Two small dots (Python eyes)</label></div></section>';
+    SCHEMA.forEach(function (g) {
+      h += '<section class="grp"' + (g.lay ? ' data-lay="' + g.lay + '"' : '') + '><h2>' + g.title + '</h2>';
+      if (g.custom) h += tileIconsHtml();
+      g.items.forEach(function (it) {
+        if (it[2] === 'color') h += '<div class="row color"><label for="c-' + it[0] + '">' + it[1] + '</label><input type="color" id="c-' + it[0] + '"><input type="text" id="t-' + it[0] + '" maxlength="7" aria-label="' + it[1] + ' hex"></div>';
+        else if (it[2] === 'select') h += '<div class="row"><label for="c-' + it[0] + '">' + it[1] + '</label><select id="c-' + it[0] + '" style="grid-column:2 / 4">' + (it[3] || FONTS).map(function (n) { var v = Array.isArray(n) ? n : [n, n]; return '<option value="' + v[0] + '">' + v[1] + '</option>'; }).join('') + '</select></div>';
+        else if (it[2] === 'check') h += '<div class="check"><input type="checkbox" id="c-' + it[0] + '"><label for="c-' + it[0] + '">' + it[1] + '</label></div>';
+        else h += '<div class="row"><label for="c-' + it[0] + '">' + it[1] + '</label><input type="range" id="c-' + it[0] + '" min="' + it[3] + '" max="' + it[4] + '" step="' + it[5] + '"><output id="o-' + it[0] + '"></output></div>';
+      });
+      h += '</section>';
+    });
+    h += '<section class="grp"><h2>Share your version</h2><div class="actions"><select id="what" aria-label="What to copy"><option value="mark">Logo only</option><option value="splash">Splash screen</option><option value="light">Logo with name, light</option><option value="dark">Logo with name, dark</option></select><button type="button" class="btn primary" id="b-svg">Copy SVG</button><button type="button" class="btn" id="b-json">Copy settings</button></div><textarea id="out" readonly hidden aria-label="Copied text"></textarea><p class="note" id="msg">The logo-only SVG has a transparent background and works at any size. Text in the other SVGs needs Poppins installed to display correctly.</p></section>';
+    panel.innerHTML = h;
+  }
+
+  function bind() {
+    SCHEMA.forEach(function (g) { g.items.forEach(function (it) {
+      var k = it[0], el = document.getElementById('c-' + k);
+      el.addEventListener(it[2] === 'check' || it[2] === 'select' ? 'change' : 'input', function () {
+        S[k] = it[2] === 'check' ? el.checked : it[2] === 'select' ? el.value : it[2] === 'color' ? el.value.toUpperCase() : parseFloat(el.value); render(); });
+      if (it[2] === 'color') document.getElementById('t-' + k).addEventListener('input', function (e) {
+        var v = e.target.value.trim(); if (v[0] !== '#') v = '#' + v;
+        if (/^#[0-9a-fA-F]{6}$/.test(v)) { S[k] = v.toUpperCase(); render(); }
+      });
+    }); });
+    ['gap','tileR','screenSize','screenR','ring','iconPos'].forEach(function (k) { var el = document.getElementById('c-' + k), r = el && el.closest('.row'); if (r) r.setAttribute('data-lay', 'grid'); });
+    document.getElementById('layouts').addEventListener('click', function (e) { var b = e.target.closest('[data-layout]'); if (b) { S.layout = b.dataset.layout; Object.assign(S, LAYOUT_DEF[S.layout] || {}); render(); } });
+    document.getElementById('c-icons').addEventListener('change', function (e) { S.icons = e.target.checked; render(); });
+    document.getElementById('c-dots').addEventListener('change', function (e) { S.dots = e.target.checked; render(); });
+    TILE_LABELS.forEach(function (t) {
+      document.getElementById('g_' + t[0]).addEventListener('change', function (e) { S['g_' + t[0]] = e.target.value; render(); });
+      document.getElementById('n_' + t[0]).addEventListener('input', function (e) { S['n_' + t[0]] = e.target.value.replace(/[^a-z0-9_]/gi, '').toLowerCase(); render(); });
+    });
+    document.getElementById('pals').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pal]'); if (!b) return; var p = PALS[+b.dataset.pal];
+      S.tl = p[1]; S.tr = p[2]; S.bl = p[3]; S.br = p[4]; S.curve = p[5]; render();
+    });
+    document.getElementById('signs').addEventListener('click', function (e) { var b = e.target.closest('[data-sign]'); if (b) { S.sign = b.dataset.sign; render(); } });
+    document.getElementById('links').addEventListener('click', function (e) { var b = e.target.closest('[data-link]'); if (b) { S.link = b.dataset.link; render(); } });
+    document.getElementById('bgseg').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bg]'); if (!b) return; BG = b.dataset.bg;
+      document.getElementById('stage').dataset.bg = BG;
+      [].forEach.call(document.querySelectorAll('#bgseg button'), function (x) { x.setAttribute('aria-pressed', x === b); });
+    });
+    document.getElementById('b-reset').addEventListener('click', function () { S = Object.assign({}, DEF); render(); });
+    document.getElementById('tpls').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-tpl]'); if (!b) return;
+      var tpl = TEMPLATES.filter(function (x) { return x.id === b.dataset.tpl; })[0];
+      if (tpl) { S = Object.assign({}, DEF, tpl.s); render(); }
+    });
+    document.getElementById('b-surprise').addEventListener('click', function () {
+      function hsl(h, s, l) { s /= 100; l /= 100; var a = s * Math.min(l, 1-l);
+        function q(n) { var k = (n + h/30) % 12, c = l - a * Math.max(-1, Math.min(k-3, 9-k, 1)); return Math.round(255*c).toString(16).padStart(2,'0'); }
+        return ('#' + q(0) + q(8) + q(4)).toUpperCase(); }
+      function on(id) { return document.body.dataset.mode === 'simple' ? (id === 'r-colors' || id === 'r-sign') : document.getElementById(id).checked; }
+      function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+      if (on('r-colors')) {
+        var hc = 170 + Math.random()*90, hw = 20 + Math.random()*40;
+        S.tl = hsl(hc + 10, 55, 36); S.tr = hsl(hc - 20 + Math.random()*20, 78, 50);
+        S.bl = hsl(hw - 8, 100, 52); S.br = hsl(hw + 8, 100, 60); S.curve = S.br;
+      }
+      if (on('r-sign')) S.sign = pick(SIGNS)[0];
+      if (on('r-link')) S.link = pick(LINKS)[0];
+      if (on('r-font')) { S.font = pick(FONTS); S.weight = pick([500, 600, 700, 800]); }
+      if (on('r-icons')) {
+        var pool = [];
+        ICON_GROUPS.forEach(function (gr) { gr.items.forEach(function (v) { if (v[0] !== 'none' && v[0] !== 'font') pool.push(v[0]); }); });
+        for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp; }
+        TILE_LABELS.forEach(function (t, n) { S['g_' + t[0]] = pool[n]; });
+      }
+      render();
+    });
+    function copy(text, label) {
+      var ta = document.getElementById('out'); ta.hidden = false; ta.value = text; ta.focus(); ta.select();
+      var msg = document.getElementById('msg');
+      var done = function () { msg.textContent = label + ' copied.'; };
+      var fail = function () { msg.textContent = 'Select the text above and copy it with Ctrl+C or Cmd+C.'; };
+      try { navigator.clipboard.writeText(text).then(done, fail); } catch (err) { fail(); }
+    }
+    document.getElementById('b-svg').addEventListener('click', function () { 
+      var w = document.getElementById('what').value, svg;
+      if (w === 'splash') svg = splashSvg(S, 'x', true);
+      else if (w === 'light' || w === 'dark') svg = lockupSvg(S, w === 'dark', 'x', true);
+      else svg = logoSvg(S, 'x', { plain: true }).replace(/ aria-hidden="true"/, '');
+      copy(svg, 'SVG');
+    });
+    document.getElementById('b-json').addEventListener('click', function () { copy(JSON.stringify(S), 'Settings'); });
+  }
+
+  function lum(hex) {
+    var c = [1,3,5].map(function (i) { var v = parseInt(hex.substr(i,2),16)/255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055, 2.4); });
+    return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2];
+  }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
+
+  function render() {
+    document.getElementById('stage').innerHTML = logoSvg(S, uid());
+    var sz = [[128],[64],[32],[16]];
+    document.getElementById('sizes').innerHTML = [['l'],['d']].map(function (bgc) {
+      return sz.map(function (a) { return '<div class="chip"><div class="box ' + bgc[0] + '" style="width:' + (a[0]+12) + 'px;height:' + (a[0]+12) + 'px">' + logoSvg(S, uid(), { px: a[0] }).replace('<svg ', '<svg width="' + a[0] + '" height="' + a[0] + '" ') + '</div>' + a[0] + ' px</div>'; }).join('');
+    }).join('<div style="flex-basis:100%"></div>');
+    document.getElementById('layouts').innerHTML = LAYOUTS.map(function (p) {
+      return '<button type="button" class="opt" data-layout="' + p[0] + '" aria-pressed="' + (S.layout === p[0]) + '">' + logoSvg(Object.assign({}, S, LAYOUT_DEF[p[0]] || {}, { layout: p[0] }), uid(), { px: 56 }) + p[1] + '</button>';
+    }).join('');
+    [].forEach.call(document.querySelectorAll('[data-lay]'), function (el) { el.hidden = (' ' + el.dataset.lay + ' ').indexOf(' ' + S.layout + ' ') < 0; });
+    var used = USED[S.layout] || [], lab = LABELS[S.layout] || {};
+    ['nGap','nTile','nR','nScreen','nScreenR','depth','lift'].forEach(function (k) {
+      var row = document.getElementById('c-' + k).closest('.row'); row.hidden = used.indexOf(k) < 0;
+      if (lab[k]) row.querySelector('label').textContent = lab[k];
+    });
+    document.getElementById('tpls').innerHTML = TEMPLATES.map(function (t) {
+      return '<button type="button" class="opt" data-tpl="' + t.id + '">' + logoSvg(Object.assign({}, DEF, t.s), uid(), { px: 200 }) + t.label + '</button>';
+    }).join('');
+    document.getElementById('splash').innerHTML = splashSvg(S, uid());
+    document.getElementById('locks').innerHTML = lockupSvg(S, false, uid()) + lockupSvg(S, true, uid());
+    document.getElementById('signs').innerHTML = SIGNS.map(function (p) {
+      var st = Object.assign({}, S, { sign: p[0] });
+      return '<button type="button" class="opt" data-sign="' + p[0] + '" aria-pressed="' + (S.sign === p[0]) + '">' + logoSvg(st, uid(), { px: 56 }) + p[1] + '</button>';
+    }).join('');
+    document.getElementById('links').innerHTML = LINKS.map(function (p) {
+      var st = Object.assign({}, S, { link: p[0] });
+      return '<button type="button" class="opt" data-link="' + p[0] + '" aria-pressed="' + (S.link === p[0]) + '">' + logoSvg(st, uid(), { px: 56 }) + p[1] + '</button>';
+    }).join('');
+    [].forEach.call(document.querySelectorAll('[data-pal]'), function (b) {
+      var p = PALS[+b.dataset.pal]; b.setAttribute('aria-pressed', p[1]===S.tl && p[2]===S.tr && p[3]===S.bl && p[4]===S.br);
+    });
+    SCHEMA.forEach(function (g) { g.items.forEach(function (it) {
+      var k = it[0], el = document.getElementById('c-' + k);
+      if (it[2] === 'check') { el.checked = S[k]; return; }
+      if (document.activeElement !== el) el.value = S[k];
+      if (it[2] === 'color') { var t = document.getElementById('t-' + k); if (document.activeElement !== t) t.value = S[k]; }
+      else if (it[2] === 'range') document.getElementById('o-' + k).textContent = S[k];
+    }); });
+    document.getElementById('c-mo').disabled = S.moFollow; document.getElementById('t-mo').disabled = S.moFollow;
+    document.getElementById('c-dots').checked = S.dots; document.getElementById('c-icons').checked = S.icons !== false;
+    TILE_LABELS.forEach(function (t) {
+      var sel = document.getElementById('g_' + t[0]), nm = document.getElementById('n_' + t[0]);
+      sel.value = S['g_' + t[0]]; if (document.activeElement !== nm) nm.value = S['n_' + t[0]];
+      nm.hidden = S['g_' + t[0]] !== 'font';
+    });
+    var w = [];
+    if (ratio(S.curve, S.screen) < 3) w.push('The signal is hard to see against the screen. Pick colors with more contrast.');
+    var minT = Math.min(S.tl, S.tr) ;
+    if (S.sw < 2.4) w.push('A thin line will disappear at 16 px.');
+    if (S.layout === 'grid' && S.link !== 'none' && S.screenSize < 40) w.push('The tabs need a bigger screen to look right.');
+    var el = document.getElementById('warn'); el.hidden = !w.length; el.textContent = w.join(' ');
+    updateAnim();
+  }
+
+  build(); bind(); render();
+
+  /* ================= Export, save/load, zip, gallery ================= */
+  var DL = null, DBX = null, USR = null, MYID = null;
+  var LAYIDS = LAYOUTS.map(function (l) { return l[0]; }), SIGNIDS = SIGNS.map(function (l) { return l[0]; }), LINKIDS = LINKS.map(function (l) { return l[0]; });
+  function sanitize(o) {
+    var out = {};
+    if (!o || typeof o !== 'object') return Object.assign({}, DEF);
+    Object.keys(DEF).forEach(function (k) {
+      var d = DEF[k], v = o[k];
+      if (v === undefined || v === null) return;
+      if (typeof d === 'boolean') { if (typeof v === 'boolean') out[k] = v; }
+      else if (typeof d === 'number') { v = Number(v); if (isFinite(v)) out[k] = Math.max(-200, Math.min(400, v)); }
+      else if (typeof d === 'string') {
+        v = String(v);
+        if (/^#[0-9a-fA-F]{6}$/.test(d)) { if (/^#[0-9a-fA-F]{6}$/.test(v)) out[k] = v.toUpperCase(); }
+        else if (k === 'layout') { if (LAYIDS.indexOf(v) >= 0) out[k] = v; }
+        else if (k === 'sign') { if (SIGNIDS.indexOf(v) >= 0) out[k] = v; }
+        else if (k === 'link') { if (LINKIDS.indexOf(v) >= 0) out[k] = v; }
+        else if (k === 'font') { if (FONTS.indexOf(v) >= 0) out[k] = v; }
+        else if (k === 'iconPos') { if (v === 'diag' || v === 'side') out[k] = v; }
+        else if (/^g_/.test(k)) { if (/^(none|font|[a-z]+|g:[a-z0-9_]{1,40})$/.test(v)) out[k] = v; }
+        else if (/^n_/.test(k)) { if (/^[a-z0-9_]{0,40}$/.test(v)) out[k] = v; }
+      }
+    });
+    ['n_tl','n_tr','n_bl','n_br'].forEach(function (k) { if (o[k] !== undefined && /^[a-z0-9_]{0,40}$/.test(String(o[k]))) out[k] = String(o[k]); });
+    return Object.assign({}, DEF, out);
+  }
+  function say(t) { var m = document.getElementById('xmsg'); if (m) m.textContent = t; }
+  function errText(e) {
+    var c = e && e.code;
+    if (c === 'declined') return 'Cancelled.';
+    if (c === 'rate_limited') return 'A save prompt is already open. Answer it, then try again.';
+    if (c === 'host_unavailable') return 'This app cannot save files. Open the page in a browser to download.';
+    if (c === 'too_large') return 'File too large; pick a smaller size.';
+    return 'Download not available here' + (c ? ' (' + c + ')' : '') + '. Use the Copy buttons instead.';
+  }
+  function waitClaude(ms) { return new Promise(function (res) { var t0 = Date.now(); (function chk() { if (window.claude && window.claude.use) return res(window.claude); if (Date.now() - t0 > ms) return res(null); setTimeout(chk, 100); })(); }); }
+  async function saveFile(name, data) {
+    if (!(window.claude && window.claude.use)) {
+      try {
+        var ty = /\.svg$/.test(name) ? 'image/svg+xml' : /\.json$/.test(name) ? 'application/json' : /\.zip$/.test(name) ? 'application/zip' : 'text/plain';
+        var blob = data instanceof Blob ? data : new Blob([data], { type: ty }), u = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 3000);
+        say('Saved ' + name + '.'); return true;
+      } catch (e) { say('Could not save the file here. Use the Copy buttons instead.'); return false; }
+    }
+    if (!DL) { var C0 = await waitClaude(4000); if (C0) { try { DL = await C0.use('downloads'); } catch (e) {} } }
+    if (!DL) { say('Downloads are not available in this view. Use the Copy buttons below.'); return false; }
+    try { await DL.save({ filename: name, data: data }); say('Saved ' + name + '.'); return true; }
+    catch (e) { say(errText(e)); return false; }
+  }
+  function svgFor(what, plain) {
+    var size = parseInt(document.getElementById('x-size').value, 10) || 512;
+    if (what === 'splash') return splashSvg(S, 'x', true);
+    if (what === 'light' || what === 'dark') return lockupSvg(S, what === 'dark', 'x', true);
+    return logoSvg(S, 'x', { plain: true, px: size }).replace(/ aria-hidden="true"/, '');
+  }
+  async function fontReady(css) { try { await document.fonts.load(css, 'PyMoDAQ science'); } catch (e) {} }
+  function loadImg(url) { return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = url; }); }
+  async function rasterize(svgStr, W, H, bg) {
+    var host = document.createElement('div');
+    host.style.cssText = 'position:fixed;left:-99999px;top:0;width:10px;height:10px;overflow:hidden';
+    host.innerHTML = svgStr; document.body.appendChild(host);
+    try {
+      var svg = host.querySelector('svg'), vb = svg.viewBox.baseVal;
+      svg.setAttribute('width', vb.width); svg.setAttribute('height', vb.height);
+      var rootInv = svg.getScreenCTM().inverse(), items = [];
+      [].forEach.call(svg.querySelectorAll('text'), function (t) {
+        var cs = getComputedStyle(t), m = rootInv.multiply(t.getScreenCTM()), segs = [];
+        [].forEach.call(t.childNodes, function (n) {
+          if (n.nodeType === 3) segs.push({ s: n.nodeValue, fill: cs.fill });
+          else if (n.nodeType === 1) segs.push({ s: n.textContent, fill: getComputedStyle(n).fill });
+        });
+        items.push({ m: m, segs: segs, size: parseFloat(cs.fontSize), fam: cs.fontFamily, wt: cs.fontWeight,
+          x: parseFloat(t.getAttribute('x') || 0), y: parseFloat(t.getAttribute('y') || 0),
+          anchor: t.getAttribute('text-anchor') || 'start', base: t.getAttribute('dominant-baseline') === 'central' ? 'middle' : 'alphabetic' });
+      });
+      var clone = svg.cloneNode(true);
+      [].forEach.call(clone.querySelectorAll('text'), function (t) { t.remove(); });
+      clone.setAttribute('width', W); clone.setAttribute('height', H);
+      if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      var url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml' }));
+      var img = await loadImg(url); URL.revokeObjectURL(url);
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d');
+      if (bg) { ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H); }
+      ctx.drawImage(img, 0, 0, W, H);
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        await fontReady(it.wt + ' ' + it.size + 'px ' + it.fam);
+        ctx.save();
+        ctx.setTransform(W / vb.width, 0, 0, H / vb.height, 0, 0);
+        ctx.transform(it.m.a, it.m.b, it.m.c, it.m.d, it.m.e, it.m.f);
+        ctx.font = it.wt + ' ' + it.size + 'px ' + it.fam;
+        ctx.textBaseline = it.base;
+        var total = it.segs.reduce(function (a, s) { return a + ctx.measureText(s.s).width; }, 0);
+        var x = it.anchor === 'middle' ? it.x - total / 2 : it.anchor === 'end' ? it.x - total : it.x;
+        ctx.textAlign = 'left';
+        it.segs.forEach(function (s) { ctx.fillStyle = s.fill; ctx.fillText(s.s, x, it.y); x += ctx.measureText(s.s).width; });
+        ctx.restore();
+      }
+      return cv;
+    } finally { document.body.removeChild(host); }
+  }
+  var ASPECT = { mark: 1, light: 660 / 188, dark: 660 / 188, splash: 816 / 400 };
+  function pngBlob(cv) { return new Promise(function (res) { cv.toBlob(res, 'image/png'); }); }
+  async function pngFor(what, h, bg, pad) {
+    var W = Math.round(h * ASPECT[what]);
+    var svg = what === 'mark' ? logoSvg(S, 'x', { plain: true, px: h }) : what === 'splash' ? splashSvg(S, 'x', true) : lockupSvg(S, what === 'dark', 'x', true);
+    svg = svg.replace(/ aria-hidden="true"/, '');
+    return pngBlob(await rasterize(svg, W, h, bg));
+  }
+  /* minimal store-only zip */
+  var CRCT = (function () { var t = [], c, n, k; for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(u) { var c = 0xFFFFFFFF; for (var i = 0; i < u.length; i++) c = CRCT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  async function makeZip(files) {
+    var enc = new TextEncoder(), parts = [], cen = [], off = 0;
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i], nm = enc.encode(f.name), data = f.data instanceof Blob ? new Uint8Array(await f.data.arrayBuffer()) : enc.encode(f.data), crc = crc32(data);
+      var lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+      lh.setUint16(10, 0, true); lh.setUint16(12, 0x21, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+      lh.setUint16(26, nm.length, true); lh.setUint16(28, 0, true);
+      parts.push(lh.buffer, nm, data);
+      var ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+      ch.setUint16(12, 0, true); ch.setUint16(14, 0x21, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+      ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+      cen.push(ch.buffer, nm);
+      off += 30 + nm.length + data.length;
+    }
+    var csize = cen.reduce(function (a, b) { return a + (b.byteLength || b.length); }, 0);
+    var end = new DataView(new ArrayBuffer(22));
+    end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csize, true); end.setUint32(16, off, true);
+    return new Blob(parts.concat(cen, [end.buffer]), { type: 'application/zip' });
+  }
+  function settingsJson() { return JSON.stringify({ app: 'pymodaq-logo-lab', version: 1, settings: S }, null, 2); }
+
+  panel.querySelector('#what').closest('section').insertAdjacentHTML('beforebegin',
+    '<style>.xg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}' +
+    '.gc{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--panel);display:flex;flex-direction:column;gap:6px;min-width:0}.gc svg{width:72px;height:72px;align-self:center}' +
+    '.gc b{font-size:13px;overflow-wrap:anywhere}.gc small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}.gc .btn{padding:6px 9px;font-size:12px}.gr{display:flex;flex-wrap:wrap;gap:6px}' +
+    '.fld{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:13px var(--body)}</style>' +
+    '<section class="grp"><h2>Export and save</h2>' +
+    '<div class="xg"><select id="x-what" aria-label="What to export"><option value="mark">Logo only</option><option value="light">Logo with name, light</option><option value="dark">Logo with name, dark</option><option value="splash">Splash screen</option></select>' +
+    '<select id="x-size" aria-label="Height in pixels"><option>16</option><option>32</option><option>48</option><option>64</option><option>128</option><option>256</option><option selected>512</option><option>1024</option></select><span class="note" style="margin:0">px high</span></div>' +
+    '<div class="xg"><button type="button" class="btn primary" id="x-svg">Download SVG</button><button type="button" class="btn primary" id="x-png">Download PNG</button><button type="button" class="btn" id="x-zip">Save whole set (.zip)</button></div>' +
+    '<div class="xg"><button type="button" class="btn" id="x-sj">Save settings (.json)</button><button type="button" class="btn" id="x-lj">Load settings</button><input type="file" id="x-file" accept=".json,application/json" hidden></div>' +
+    '<p class="note" id="xmsg" role="status">PNG exports are transparent. The zip holds SVG and PNG files, favicons, an app icon, the splash and your settings.</p></section>');
+
+
+  var xw = document.getElementById('x-what'), xs = document.getElementById('x-size');
+  document.getElementById('x-svg').addEventListener('click', function () {
+    var w = xw.value; saveFile(w === 'mark' ? 'pymodaq-logo.svg' : 'pymodaq-' + w + '.svg', svgFor(w));
+  });
+  document.getElementById('x-png').addEventListener('click', async function () {
+    var w = xw.value, h = parseInt(xs.value, 10) || 512; say('Preparing the image…');
+    try { var b = await pngBlob(await rasterize((w === 'mark' ? logoSvg(S, 'x', { plain: true, px: h }) : w === 'splash' ? splashSvg(S, 'x', true) : lockupSvg(S, w === 'dark', 'x', true)).replace(/ aria-hidden="true"/, ''), Math.round(h * ASPECT[w]), h)); saveFile((w === 'mark' ? 'pymodaq-logo-' : 'pymodaq-' + w + '-') + h + '.png', b); }
+    catch (e) { say('Could not render the PNG here. Use Download SVG or Copy SVG.'); }
+  });
+  document.getElementById('x-sj').addEventListener('click', function () { saveFile('pymodaq-logo-settings.json', settingsJson()); });
+  document.getElementById('x-lj').addEventListener('click', function () { document.getElementById('x-file').click(); });
+  document.getElementById('x-file').addEventListener('change', function (e) {
+    var f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    if (f.size > 100000) { say('That file is too large to be a settings file.'); return; }
+    var r = new FileReader();
+    r.onload = function () { try { var o = JSON.parse(r.result); S = sanitize(o && o.settings ? o.settings : o); render(); say('Settings loaded.'); } catch (err) { say('This is not a valid settings file.'); } };
+    r.readAsText(f);
+  });
+  document.getElementById('x-zip').addEventListener('click', async function () {
+    say('Building the set…');
+    try {
+      var files = [], sizes = [16, 32, 48, 64, 128, 256, 512, 1024];
+      files.push({ name: 'svg/logo.svg', data: svgFor('mark') });
+      files.push({ name: 'svg/logo-with-name-light.svg', data: lockupSvg(S, false, 'x', true) });
+      files.push({ name: 'svg/logo-with-name-dark.svg', data: lockupSvg(S, true, 'x', true) });
+      files.push({ name: 'svg/splash.svg', data: splashSvg(S, 'x', true) });
+      for (var i = 0; i < sizes.length; i++) files.push({ name: 'png/logo-' + sizes[i] + '.png', data: await pngFor('mark', sizes[i]) });
+      [16, 32, 48].forEach(function (n) { });
+      for (var j = 0; j < 3; j++) files.push({ name: 'favicons/favicon-' + [16, 32, 48][j] + '.png', data: await pngFor('mark', [16, 32, 48][j]) });
+      files.push({ name: 'png/logo-with-name-light-376.png', data: await pngFor('light', 376) });
+      files.push({ name: 'png/logo-with-name-dark-376.png', data: await pngFor('dark', 376) });
+      files.push({ name: 'png/splash-816x400.png', data: await pngFor('splash', 400) });
+      files.push({ name: 'settings.json', data: settingsJson() });
+      files.push({ name: 'README.txt', data: 'PyMoDAQ logo set, made with the PyMoDAQ Logo Lab.\nsvg/: vector files (text in the name uses ' + S.font + ', install it to view the SVGs exactly).\npng/ and favicons/: transparent PNGs; the splash and name versions have their own background.\nsettings.json: load it in the Logo Lab (Load settings) to continue editing.\n' });
+      await saveFile('pymodaq-logo-set.zip', await makeZip(files));
+    } catch (e) { say('Could not build the set here: ' + (e && e.message ? e.message : 'error')); }
+  });
+
+  /* ================= Animations ================= */
+  var ANIMS = [['build', 'Build in'], ['shuffle', 'Shuffle tiles'], ['rotate', 'Rotate tiles'], ['flip', 'Flip tiles'], ['pulse', 'Pulse']];
+  var KEYS = ['tl', 'tr', 'bl', 'br'];
+  function animSvg(st, kind, dur, loop, forExport, target) {
+    var info = { tiles: {} };
+    var svg = target === 'splash' ? splashSvg(st, uid(), true, info) : logoSvg(st, uid(), { px: 512, plain: true, anim: info });
+    var C = info.tiles, css = '', it = loop ? 'infinite' : '1', fill = loop ? '' : ' forwards';
+    function ease(n) { return n + ' ' + dur + 's cubic-bezier(.65,0,.3,1) ' + it + fill; }
+    function pos(i) { return C[KEYS[i]] || { cx: 50, cy: 50 }; }
+    function tr(i, j, sc, extra) { var a = pos(i), b = pos(j); return 'transform:translate(' + (b.cx - a.cx).toFixed(2) + 'px,' + (b.cy - a.cy).toFixed(2) + 'px) scale(' + (sc || 1) + ')' + (extra || '') + ';'; }
+    css += '.tile,.scr,.sig,.deco{transform-box:fill-box;transform-origin:center}.sig{transform-origin:left center}';
+    var steps = [[0, 10], [25, 32], [47, 54], [69, 76], [90, 100]];
+    if (kind === 'shuffle' || kind === 'rotate') {
+      var ring = [0, 1, 3, 2];
+      for (var i = 0; i < 4; i++) {
+        var P;
+        if (kind === 'shuffle') { var s1 = function (x) { return 3 - x; }, s2 = function (x) { return x ^ 1; }; var a1 = s1(i), a2 = s2(a1), a3 = s1(a2), a4 = s2(a3); P = [i, a1, a2, a3, a4]; }
+        else { var r = ring.indexOf(i); P = [0, 1, 2, 3, 4].map(function (k) { return ring[(r + k) % 4]; }); }
+        var kf = '';
+        steps.forEach(function (sp, k) {
+          kf += sp[0] + '%{' + tr(i, P[k]) + '}' + sp[1] + '%{' + tr(i, P[k]) + '}';
+          if (k < 4) {
+            var m = (sp[1] + steps[k + 1][0]) / 2, a = pos(P[k]), b = pos(P[k + 1]), c0 = pos(i);
+            kf += m + '%{transform:translate(' + (((a.cx + b.cx) / 2) - c0.cx).toFixed(2) + 'px,' + (((a.cy + b.cy) / 2) - c0.cy).toFixed(2) + 'px) scale(.8)}';
+          }
+        });
+        css += '@keyframes kt' + i + '{' + kf + '}.k-' + KEYS[i] + '{animation:' + ease('kt' + i) + '}';
+      }
+      css += '@keyframes kd{0%,5%{opacity:1}12%,88%{opacity:0}96%,100%{opacity:1}}.deco{animation:' + ease('kd') + '}';
+      css += '@keyframes ks{0%,100%{transform:scale(1)}50%{transform:scale(.96)}}.scr{animation:' + ease('ks') + '}';
+    } else if (kind === 'flip') {
+      for (var j = 0; j < 4; j++) {
+        var s0 = 8 + j * 9, e0 = s0 + 22, ax = j % 2 ? 'scale(1,' : 'scale(', mid = j % 2 ? 'scale(1,0)' : 'scale(0,1)';
+        css += '@keyframes kf' + j + '{0%,' + s0 + '%{transform:scale(1)}' + (s0 + 11) + '%{transform:' + mid + '}' + e0 + '%,100%{transform:scale(1)}}.k-' + KEYS[j] + '{animation:' + ease('kf' + j) + '}';
+      }
+      css += '@keyframes kd{0%,6%{opacity:1}12%,60%{opacity:0}70%,100%{opacity:1}}.deco{animation:' + ease('kd') + '}';
+    } else if (kind === 'build') {
+      for (var q = 0; q < 4; q++) {
+        var p = pos(q), dx = p.cx - 50, dy = p.cy - 50, n = Math.sqrt(dx * dx + dy * dy) || 1, ox = (dx / n * 70).toFixed(1), oy = (dy / n * 70).toFixed(1), s1p = 4 + q * 7, e1p = s1p + 24;
+        css += '@keyframes kb' + q + '{0%,' + s1p + '%{opacity:0;transform:translate(' + ox + 'px,' + oy + 'px) scale(.4)}' + (e1p - 6) + '%{opacity:1;transform:translate(0,0) scale(1.08)}' + e1p + '%{transform:scale(1)}' + (loop ? '88%{opacity:1}96%,100%{opacity:0;transform:scale(.9)}' : '100%{opacity:1;transform:scale(1)}') + '}.k-' + KEYS[q] + '{animation:' + ease('kb' + q) + '}';
+      }
+      css += '@keyframes kc{0%,36%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1.08)}56%{transform:scale(1)}' + (loop ? '88%{opacity:1}96%,100%{opacity:0;transform:scale(.9)}' : '100%{opacity:1;transform:scale(1)}') + '}.scr{animation:' + ease('kc') + '}';
+      css += '@keyframes kg{0%,52%{transform:scaleX(0)}72%,100%{transform:scaleX(1)}}.sig{animation:' + ease('kg') + '}';
+      css += '@keyframes kd{0%,70%{opacity:0}82%{opacity:1}' + (loop ? '88%{opacity:1}96%,100%{opacity:0}' : '100%{opacity:1}') + '}.deco{animation:' + ease('kd') + '}';
+    } else {
+      css += '@keyframes kp{0%,100%{transform:scale(1)}25%{transform:scale(1.07)}50%{transform:scale(1)}}.scr{animation:' + ease('kp') + '}';
+      css += '@keyframes kq{0%,100%{transform:scaleY(1)}25%{transform:scaleY(1.3)}50%{transform:scaleY(.9)}75%{transform:scaleY(1)}}.sig{transform-origin:center;animation:' + ease('kq') + '}';
+      for (var m = 0; m < 4; m++) css += '@keyframes kt' + m + '{0%,' + (8 + m * 6) + '%{transform:scale(1)}' + (20 + m * 6) + '%{transform:scale(.93)}' + (34 + m * 6) + '%,100%{transform:scale(1)}}.k-' + KEYS[m] + '{animation:' + ease('kt' + m) + '}';
+    }
+    if (target === 'splash' && kind === 'build') {
+      var tl = function (v) { return loop ? '88%{' + v + '}96%,100%{opacity:0}' : '100%{' + v + '}'; };
+      css += '@keyframes sa{0%{opacity:0}8%{opacity:.85}' + tl('opacity:.85') + '}.sp-axes{animation:' + ease('sa') + '}';
+      css += '@keyframes sc{0%,5%{opacity:0;stroke-dashoffset:1}6%{opacity:1;stroke-dashoffset:1}45%{opacity:1;stroke-dashoffset:0}' + tl('opacity:1;stroke-dashoffset:0') + '}.sp-curve{stroke-dasharray:1;animation:' + ease('sc') + '}';
+      css += '@keyframes sn{0%,50%{opacity:0;transform:translateX(-16px)}66%{opacity:1;transform:none}' + tl('opacity:1;transform:none') + '}.sp-name{transform-box:fill-box;animation:' + ease('sn') + '}';
+      css += '@keyframes st{0%,58%{opacity:0}74%{opacity:1}' + tl('opacity:1') + '}.sp-tag{animation:' + ease('st') + '}';
+    }
+    if (forExport) css += '@media (prefers-reduced-motion:reduce){*{animation:none!important}}';
+    svg = svg.replace('<svg ', '<svg ' + (forExport ? 'role="img" aria-label="PyMoDAQ logo, animated" ' : '')).replace(/ aria-hidden="true"/, forExport ? '' : ' aria-hidden="true"');
+    return svg.replace(/(<svg[^>]*>)/, '$1<style>' + css + '</style>');
+  }
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  var animPlayed = !reduceMotion;
+  function updateAnim() {
+    var box = document.getElementById('a-prev'); if (!box) return;
+    var target = document.getElementById('a-what').value, kind = document.getElementById('a-style').value, dur = parseFloat(document.getElementById('a-dur').value) || 3, loop = document.getElementById('a-loop').checked && !reduceMotion;
+    document.getElementById('a-durv').textContent = dur + ' s';
+    var one = animSvg(S, kind, dur, loop, false, target);
+    if (!animPlayed) one = one.replace(/<style>[\s\S]*?<\/style>/, '');
+    box.innerHTML = target === 'splash' ? '<div class="ab w">' + one + '</div>' : '<div class="ab l">' + one + '</div><div class="ab d">' + one.replace(/(<svg[^>]*>)/, '$1') + '</div>';
+  }
+  panel.querySelector('#x-what').closest('section').insertAdjacentHTML('beforebegin',
+    '<section class="grp"><h2>Animation</h2>' +
+    '<style>.ab{border-radius:12px;padding:14px;display:flex;justify-content:center}.ab.l{background:#fff;border:1px solid var(--line)}.ab.d{background:#0B1F33}.ab svg{width:130px;height:130px}.ab.w{background:#0B1F33;padding:0;flex:1 1 100%;max-width:560px}.ab.w svg{width:100%;height:auto}#a-prev{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}</style>' +
+    '<div class="xg"><select id="a-what" aria-label="Animate"><option value="logo">Logo</option><option value="splash">Splash screen</option></select><select id="a-style" aria-label="Animation style">' + ANIMS.map(function (a) { return '<option value="' + a[0] + '">' + a[1] + '</option>'; }).join('') + '</select>' +
+    '<label for="a-dur" class="note" style="margin:0">Cycle</label><input type="range" id="a-dur" min="1" max="6" step="0.5" value="3" style="width:110px"><output id="a-durv" class="note" style="margin:0"></output></div>' +
+    '<div class="check" style="margin-top:8px"><input type="checkbox" id="a-loop" checked><label for="a-loop">Loop (for a loading screen); off plays once</label></div>' +
+    '<div class="xg"><button type="button" class="btn" id="a-play">Replay</button><button type="button" class="btn primary" id="a-svg">Download animated SVG</button></div>' +
+    '<div id="a-prev"></div><p class="note" id="a-note">Uses the current logo and layout. The animated SVG works in a web page or as an image. In a loading screen, show it until the app is ready. It stops by itself for people who prefer reduced motion.' + (reduceMotion ? ' Your system asks for reduced motion, so press Replay to play it once.' : '') + '</p></section>');
+  document.getElementById('a-what').addEventListener('change', function (e) { document.getElementById('a-loop').checked = e.target.value === 'logo'; animPlayed = true; updateAnim(); });
+  ['a-style', 'a-dur', 'a-loop'].forEach(function (id) { document.getElementById(id).addEventListener('input', function () { animPlayed = true; updateAnim(); }); });
+  document.getElementById('a-play').addEventListener('click', function () { animPlayed = true; updateAnim(); });
+  document.getElementById('a-svg').addEventListener('click', function () {
+    var k = document.getElementById('a-style').value;
+    var tg2 = document.getElementById('a-what').value;
+    saveFile('pymodaq-' + (tg2 === 'splash' ? 'splash' : 'logo') + '-anim-' + k + '.svg', animSvg(S, k, parseFloat(document.getElementById('a-dur').value) || 3, document.getElementById('a-loop').checked, true, tg2));
+  });
+  updateAnim();
+
+  /* ================= Simple / Advanced mode ================= */
+  (function () {
+    var adv = false;
+    try { adv = localStorage.getItem('pmq-lab-mode') === 'advanced'; } catch (e) {}
+    panel.insertAdjacentHTML('afterbegin', '<div class="modebar"><div class="seg" role="group" aria-label="Mode" id="modeseg"><button type="button" data-m="simple">Simple</button><button type="button" data-m="advanced">Advanced</button></div><span class="note" id="modenote" style="margin:0"></span></div>');
+    [].forEach.call(panel.querySelectorAll('section.grp'), function (sec) {
+      var h = sec.querySelector('h2'); if (!h) return;
+      if (/^(How tiles|Tiles|Screen|Orbit ring|Layout shape|Signal|Tile icons|Share your version)/.test(h.textContent)) sec.setAttribute('data-adv', '');
+    });
+    function mk(el) { if (el) el.setAttribute('data-adv', ''); }
+    ['c-weight', 'c-inkLight', 'c-inkDark', 'c-moFollow', 'c-mo'].forEach(function (id) { var e = document.getElementById(id); mk(e && e.closest('.row, .check')); });
+    mk(document.getElementById('x-size')); mk(document.getElementById('x-size').nextElementSibling);
+    mk(document.getElementById('x-sj').closest('.xg'));
+    mk(document.querySelector('label[for=a-dur]')); mk(document.getElementById('a-dur')); mk(document.getElementById('a-durv')); mk(document.getElementById('a-loop').closest('.check'));
+    function setMode(a) {
+      adv = a; document.body.dataset.mode = a ? 'advanced' : 'simple';
+      [].forEach.call(document.querySelectorAll('#modeseg button'), function (b) { b.setAttribute('aria-pressed', (b.dataset.m === 'advanced') === a); });
+      document.getElementById('modenote').textContent = a ? 'All controls: colors, shapes, icons, font, sizes, settings files.' : 'Pick a template, layout, palette, sign and name font. Switch to Advanced for every control.';
+      try { localStorage.setItem('pmq-lab-mode', a ? 'advanced' : 'simple'); } catch (e) {}
+    }
+    document.getElementById('modeseg').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m === 'advanced'); });
+    setMode(adv);
+  })();
+
+
+  /* ================= Submit and vote (shared sheet through a small Google Apps Script) ================= */
+  var API = 'PASTE_APPS_SCRIPT_URL_HERE';   /* the web app URL ending in /exec */
+  function b64u(str) { var b = new TextEncoder().encode(str), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function unb64u(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var s = atob(t), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder().decode(b); }
+  function designCode(st) { var d = {}; Object.keys(DEF).forEach(function (k) { if (st[k] !== DEF[k]) d[k] = st[k]; }); return 'PMQ1:' + b64u(JSON.stringify(d)); }
+  function readCode(text) { var m = /PMQ1:([A-Za-z0-9_-]+)/.exec(String(text || '')); if (!m) return null; try { return sanitize(JSON.parse(unb64u(m[1]))); } catch (e) { return null; } }
+  var VID = ''; try { VID = localStorage.getItem('pmq-voter') || ''; if (!VID) { VID = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); localStorage.setItem('pmq-voter', VID); } } catch (e) { VID = VID || ('anon-' + Math.random().toString(36).slice(2) + Date.now().toString(36)); }
+  var apiOn = API.indexOf('PASTE_') < 0 && /^https:\/\//.test(API);
+  function apiPost(o) { o.voter = VID; return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o) }).then(function (r) { return r.json(); }); }
+  function apiList() { return fetch(API + '?action=list&voter=' + encodeURIComponent(VID)).then(function (r) { return r.json(); }); }
+
+  var gSec = '<section class="grp" id="subsec"><h2>Submit your version</h2>' +
+    '<p class="note" style="margin-top:0">Happy with your logo? Send it to the gallery. Up to three versions per person, ranked by preference; sending the same rank again replaces it. No account needed.</p>' +
+    '<input class="fld" id="s-name" maxlength="40" placeholder="Your name (optional, shown publicly)" aria-label="Your name">' +
+    '<select class="fld" id="s-rank" aria-label="Preference rank"><option value="1">My 1st choice</option><option value="2">My 2nd choice</option><option value="3">My 3rd choice</option></select>' +
+    '<input class="fld" id="s-note" maxlength="140" placeholder="One line about this version (optional, shown publicly)" aria-label="Note">' +
+    '<input id="s-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">' +
+    '<div class="check" style="margin-top:8px"><input type="checkbox" id="s-ok"><label for="s-ok">I agree that my design, name and note are shown publicly in the gallery.</label></div>' +
+    '<div class="xg"><button type="button" class="btn primary" id="s-send" disabled>Submit this version</button><button type="button" class="btn" id="s-copy">Copy design code</button></div>' +
+    '<p class="note" id="s-msg" role="status"></p>' +
+    '<div data-adv><textarea id="s-code" readonly rows="2" class="fld" aria-label="Design code"></textarea><textarea id="s-in" rows="2" class="fld" placeholder="Paste a design code (PMQ1:...) to open it in the editor"></textarea><div class="xg"><button type="button" class="btn" id="s-load">Open code in editor</button></div></div></section>' +
+    '<section class="grp" id="galsec"><h2>Gallery</h2><p class="note" style="margin-top:0" id="galnote">Loading…</p>' +
+    '<div class="xg" style="margin-top:0"><select class="fld" id="g-filter" aria-label="Filter" style="width:auto;margin:0"><option value="all">All choices</option><option value="1">1st choices only</option></select><button type="button" class="btn" id="g-refresh">Refresh</button></div>' +
+    '<div class="gal" id="gal"></div></section>';
+  panel.insertAdjacentHTML('beforeend', '<style>.gc small{display:block}</style>' + gSec);
+  function sm(t) { document.getElementById('s-msg').textContent = t; }
+  function updateCode() { var c = document.getElementById('s-code'); if (c) c.value = designCode(S); }
+  var oldRender = render; render = function () { oldRender(); updateCode(); }; updateCode();
+  var sendBtn = document.getElementById('s-send'), okBox = document.getElementById('s-ok');
+  okBox.addEventListener('change', function () { sendBtn.disabled = !okBox.checked || !apiOn; });
+  if (!apiOn) sm('Submitting is not connected yet. You can still design and export.');
+  document.getElementById('s-copy').addEventListener('click', function () { try { navigator.clipboard.writeText(designCode(S)).then(function () { sm('Design code copied.'); }, function () { sm('Switch to Advanced mode to see the code and copy it.'); }); } catch (e) { sm('Switch to Advanced mode to see the code and copy it.'); } });
+  document.getElementById('s-load').addEventListener('click', function () { var st = readCode(document.getElementById('s-in').value); if (st) { S = st; render(); sm('Design loaded in the editor.'); window.scrollTo(0, 0); } else sm('This is not a valid design code.'); });
+  var gal = [];
+  function renderGal() {
+    var box = document.getElementById('gal'), flt = document.getElementById('g-filter').value; box.textContent = '';
+    var list = gal.filter(function (d) { return flt === 'all' || String(d.rank) === flt; }).sort(function (a, b) { return (b.votes - a.votes) || (a.rank - b.rank); });
+    list.forEach(function (d) {
+      var c = document.createElement('div'), h = document.createElement('div'); c.className = 'gc';
+      h.style.textAlign = 'center'; h.innerHTML = logoSvg(d.st, uid(), { px: 72 });
+      var nm = document.createElement('b'); nm.textContent = (d.name || 'Anonymous') + ' · choice ' + d.rank;
+      var row = document.createElement('div'); row.className = 'gr';
+      var ld = document.createElement('button'); ld.type = 'button'; ld.className = 'btn'; ld.textContent = 'Open in editor';
+      ld.addEventListener('click', function () { S = Object.assign({}, d.st); render(); window.scrollTo(0, 0); });
+      var lk = document.createElement('button'); lk.type = 'button'; lk.className = 'btn'; lk.setAttribute('aria-pressed', !!d.mine); lk.textContent = (d.mine ? '♥ ' : '♡ ') + d.votes;
+      lk.addEventListener('click', function () {
+        var on = !d.mine; d.mine = on; d.votes += on ? 1 : -1; renderGal();
+        apiPost({ action: 'vote', id: d.id, on: on }).then(function (r) { if (!r || !r.ok) throw 0; }).catch(function () { d.mine = !on; d.votes += on ? -1 : 1; renderGal(); sm('Could not save your vote.'); });
+      });
+      row.appendChild(ld); row.appendChild(lk); c.appendChild(h); c.appendChild(nm);
+      if (d.note) { var nt = document.createElement('small'); nt.textContent = d.note; c.appendChild(nt); }
+      c.appendChild(row); box.appendChild(c);
+    });
+    document.getElementById('galnote').textContent = gal.length ? gal.length + ' version' + (gal.length > 1 ? 's' : '') + '. Sorted by votes. The heart is your vote (one per browser).' : 'No version submitted yet. Be the first.';
+  }
+  function loadGal() {
+    var gn = document.getElementById('galnote');
+    if (!apiOn) { gn.textContent = 'The gallery is not connected yet.'; return; }
+    gn.textContent = 'Loading…';
+    apiList().then(function (r) {
+      gal = (r.designs || []).map(function (d) { var st = readCode(d.code); return st ? { id: String(d.id), name: String(d.name || '').slice(0, 40), note: String(d.note || '').slice(0, 140), rank: Math.max(1, Math.min(3, parseInt(d.rank, 10) || 1)), votes: Number(d.votes) || 0, mine: !!d.mine, st: st } : null; }).filter(Boolean);
+      renderGal();
+    }).catch(function () { gn.textContent = 'The gallery cannot be reached right now.'; });
+  }
+  document.getElementById('g-filter').addEventListener('change', renderGal);
+  document.getElementById('g-refresh').addEventListener('click', loadGal);
+  sendBtn.addEventListener('click', function () {
+    sendBtn.disabled = true; sm('Sending…');
+    apiPost({ action: 'submit', name: document.getElementById('s-name').value.trim(), rank: parseInt(document.getElementById('s-rank').value, 10) || 1, note: document.getElementById('s-note').value.trim(), code: designCode(S), website: document.getElementById('s-web').value })
+      .then(function (r) { if (r && r.ok) { sm('Submitted. Thank you! Send the same rank again to replace it.'); loadGal(); } else sm('Could not submit: ' + ((r && r.error) || 'try again')); })
+      .catch(function () { sm('Could not reach the gallery. Try again later.'); })
+      .then(function () { sendBtn.disabled = !okBox.checked; });
+  });
+  loadGal();
+  try { var fv = document.createElement('link'); fv.rel = 'icon'; fv.href = 'data:image/svg+xml,' + encodeURIComponent(logoSvg(DEF, 'fav', { plain: true, px: 16 }).replace(/ aria-hidden="true"/, '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); document.head.appendChild(fv); } catch (e) {}
+})();
+</script>
