@@ -996,7 +996,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
 
 
   /* ================= Submit and vote (shared sheet through a small Google Apps Script) ================= */
-  var API = 'PASTE_APPS_SCRIPT_URL_HERE';   /* the web app URL ending in /exec */
+  var API = 'https://script.google.com/macros/s/AKfycbwYnyOTcIZT_K_qaSJBijAyK4Mc5aax4FORbyCQP2jM8_MoONIPWbJxa07gEGII7d7C/exec';   /* the web app URL ending in /exec */
   function b64u(str) { var b = new TextEncoder().encode(str), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unb64u(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; var s = atob(t), b = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder().decode(b); }
   function designCode(st) { var d = {}; Object.keys(DEF).forEach(function (k) { if (st[k] !== DEF[k]) d[k] = st[k]; }); return 'PMQ1:' + b64u(JSON.stringify(d)); }
