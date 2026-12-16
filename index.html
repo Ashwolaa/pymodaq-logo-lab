@@ -767,6 +767,13 @@ details.more h2, details.more h3.sub { font: 600 13px var(--body); color: var(--
   }
 
   build(); bind(); render();
+  /* Google icon font: switch from the dashed placeholder to real icons once it has loaded */
+  (function () {
+    function ok() { MAT = true; render(); }
+    try {
+      document.fonts.load("24px 'Material Symbols Outlined'", 'science').then(function (f) { if (f && f.length) ok(); }, function () {});
+    } catch (e) {}
+  })();
 
   /* ================= Export, save/load, zip, gallery ================= */
   var DL = null, DBX = null, USR = null, MYID = null;
