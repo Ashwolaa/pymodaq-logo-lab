@@ -90,8 +90,14 @@ select { font: 13px var(--body); border: 1px solid var(--line); border-radius: 1
 @media (max-width: 600px) { .uses .locks { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .stage-col { position: static; } .stage { aspect-ratio: 4 / 3; } .stage svg { width: 60%; height: 90%; } }
 @media (max-width: 460px) { .row { grid-template-columns: 7em minmax(0, 1fr) 3em; } .row.color { grid-template-columns: 7em 40px minmax(0, 1fr); } }
-body[data-mode="simple"] [data-adv] { display: none !important; }
-.modebar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+details.more { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+details.more > summary { cursor: pointer; font: 600 13px var(--body); color: var(--teal); padding: 4px 0; list-style: none; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: '\25B8  '; }
+details.more[open] > summary::before { content: '\25BE  '; }
+details.more > .grp, details.more > section { border: 0; padding: 0; margin: 10px 0 0; background: none; box-shadow: none; }
+details.more h2, details.more h3.sub { font: 600 13px var(--body); color: var(--muted); margin: 14px 0 6px; }
+#gal { max-height: 380px; overflow: auto; padding-right: 4px; }
 </style>
 
 <div class="wrap">
@@ -645,7 +651,7 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
       function hsl(h, s, l) { s /= 100; l /= 100; var a = s * Math.min(l, 1-l);
         function q(n) { var k = (n + h/30) % 12, c = l - a * Math.max(-1, Math.min(k-3, 9-k, 1)); return Math.round(255*c).toString(16).padStart(2,'0'); }
         return ('#' + q(0) + q(8) + q(4)).toUpperCase(); }
-      function on(id) { return document.body.dataset.mode === 'simple' ? (id === 'r-colors' || id === 'r-sign') : document.getElementById(id).checked; }
+      function on(id) { return document.getElementById(id).checked; }
       function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
       if (on('r-colors')) {
         var hc = 170 + Math.random()*90, hw = 20 + Math.random()*40;
@@ -1021,31 +1027,6 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
   });
   updateAnim();
 
-  /* ================= Simple / Advanced mode ================= */
-  (function () {
-    var adv = false;
-    try { adv = localStorage.getItem('pmq-lab-mode') === 'advanced'; } catch (e) {}
-    panel.insertAdjacentHTML('afterbegin', '<div class="modebar"><div class="seg" role="group" aria-label="Mode" id="modeseg"><button type="button" data-m="simple">Simple</button><button type="button" data-m="advanced">Advanced</button></div><span class="note" id="modenote" style="margin:0"></span></div>');
-    [].forEach.call(panel.querySelectorAll('section.grp'), function (sec) {
-      var h = sec.querySelector('h2'); if (!h) return;
-      if (/^(How tiles|Tiles|Screen|Orbit ring|Layout shape|Signal|Splash axes|Splash curve|Tile icons|Share your version)/.test(h.textContent)) sec.setAttribute('data-adv', '');
-    });
-    function mk(el) { if (el) el.setAttribute('data-adv', ''); }
-    ['c-weight', 'c-inkLight', 'c-inkDark', 'c-moFollow', 'c-mo'].forEach(function (id) { var e = document.getElementById(id); mk(e && e.closest('.row, .check')); });
-    mk(document.getElementById('x-size')); mk(document.getElementById('x-size').nextElementSibling);
-    mk(document.getElementById('x-sj').closest('.xg'));
-    mk(document.querySelector('label[for=a-dur]')); mk(document.getElementById('a-dur')); mk(document.getElementById('a-durv')); mk(document.getElementById('a-loop').closest('.check'));
-    function setMode(a) {
-      adv = a; document.body.dataset.mode = a ? 'advanced' : 'simple';
-      [].forEach.call(document.querySelectorAll('#modeseg button'), function (b) { b.setAttribute('aria-pressed', (b.dataset.m === 'advanced') === a); });
-      document.getElementById('modenote').textContent = a ? 'All controls: colors, shapes, icons, font, sizes, settings files.' : 'Pick a template, layout, palette, sign and name font. Switch to Advanced for every control.';
-      try { localStorage.setItem('pmq-lab-mode', a ? 'advanced' : 'simple'); } catch (e) {}
-    }
-    document.getElementById('modeseg').addEventListener('click', function (e) { var b = e.target.closest('[data-m]'); if (b) setMode(b.dataset.m === 'advanced'); });
-    setMode(adv);
-  })();
-
-
   /* ================= Submit and vote (shared sheet through a small Google Apps Script) ================= */
   var API = 'https://script.google.com/macros/s/AKfycbwYnyOTcIZT_K_qaSJBijAyK4Mc5aax4FORbyCQP2jM8_MoONIPWbJxa07gEGII7d7C/exec';   /* the web app URL ending in /exec */
   function b64u(str) { var b = new TextEncoder().encode(str), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
@@ -1122,28 +1103,72 @@ body[data-mode="simple"] [data-adv] { display: none !important; }
   loadGal();
   try { var fv = document.createElement('link'); fv.rel = 'icon'; fv.href = 'data:image/svg+xml,' + encodeURIComponent(logoSvg(DEF, 'fav', { plain: true, px: 16 }).replace(/ aria-hidden="true"/, '').replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); document.head.appendChild(fv); } catch (e) {}
 
-  /* ================= Tabs: each group of controls sits next to the preview it changes ================= */
+  /* ================= Tabs and collapsible extra controls, each next to what it changes ================= */
   (function () {
-    var MAP = { 'logo': ['Starting templates', 'Layout', 'Palette', 'Sign inside the screen', 'How tiles meet the screen', 'Tiles', 'Screen', 'Signal', 'Tile icons'],
-      'name': ['Name (PyMoDAQ lettering)', 'Splash axes', 'Splash curve'], 'animate': ['Animation'], 'export': ['Export and save', 'Share your version', 'Submit your version', 'Gallery'] };
-    var secs = [].slice.call(panel.querySelectorAll(':scope > section.grp')), byTab = {};
-    secs.forEach(function (sec) { var h = sec.querySelector('h2'); if (!h) return; var t = h.textContent; Object.keys(MAP).forEach(function (k) { if (MAP[k].some(function (m) { return t.indexOf(m) === 0; })) { sec.dataset.tab = k; } }); });
-    var nameSec = secs.filter(function (x) { return x.dataset.tab === 'name' && /^Name/.test(x.querySelector('h2').textContent); })[0], axes = secs.filter(function (x) { return /^Splash axes/.test(x.querySelector('h2').textContent); })[0];
-    if (nameSec && axes) panel.insertBefore(nameSec, axes);
+    var $ = function (id) { return document.getElementById(id); };
+    function sec(t) { return [].filter.call(panel.querySelectorAll(':scope > section'), function (x) { var h = x.querySelector('h2'); return h && h.textContent.indexOf(t) === 0; })[0]; }
+    function det(label) { var d = document.createElement('details'); d.className = 'more'; var sm = document.createElement('summary'); sm.textContent = label; d.appendChild(sm); return d; }
+    function rowOf(id) { var e = $(id); return e && e.closest('.row, .check'); }
+    function rows(host, ids, label) { var d = det(label); ids.forEach(function (id) { var r = rowOf(id); if (r) d.appendChild(r); }); host.appendChild(d); return d; }
+    function absorb(host, from, label, sub) {
+      if (!from) return; var d = host.querySelector(':scope > details.more[data-k="' + label + '"]');
+      if (!d) { d = det(label); d.dataset.k = label; host.appendChild(d); }
+      if (sub) { var h = document.createElement('h3'); h.className = 'sub'; h.textContent = sub; d.appendChild(h); }
+      [].slice.call(from.children).forEach(function (c) { if (c.tagName !== 'H2') d.appendChild(c); });
+      from.remove();
+    }
+    function collapse(x, label) { if (!x) return; var d = det(label || x.querySelector('h2').textContent); [].slice.call(x.children).forEach(function (c) { if (c.tagName !== 'H2') d.appendChild(c); }); var h = x.querySelector('h2'); if (h) h.remove(); x.appendChild(d); }
+
+    absorb(sec('Palette'), sec('Tiles'), 'Tile colors and shape');
+    var sign = sec('Sign inside'); absorb(sign, sec('Screen'), 'Screen and signal settings', 'Screen'); absorb(sign, sec('Signal'), 'Screen and signal settings', 'Signal');
+    var lay = sec('Layout'), dl = det('Layout settings'); [].slice.call(panel.querySelectorAll(':scope > section[data-lay]')).forEach(function (x) { if (!/^How tiles/.test(x.querySelector('h2').textContent)) dl.appendChild(x); }); lay.appendChild(dl);
+    rows(sec('Tile icons'), ['c-iconPos', 'c-iconSize', 'c-iconColor', 'c-iconW', 'c-iconMin'], 'Icon size and style');
+    rows(sec('Name'), ['c-weight', 'c-inkLight', 'c-inkDark', 'c-moFollow', 'c-mo'], 'Weight, colors and the "Mo" letters');
+    rows(sec('Splash axes'), ['c-axisW', 'c-axisDash', 'c-axisSize', 'c-axisTicks'], 'More axes options');
+    rows(sec('Splash curve'), ['c-curveDash', 'c-curveGlow'], 'More curve options');
+    var an = sec('Animation'), da = det('Speed and loop'); ['a-dur', 'a-durv'].forEach(function (id) { }); 
+    var lab = document.querySelector('label[for=a-dur]'), ddur = $('a-dur'), dv = $('a-durv'), lp = $('a-loop').closest('.check'), wrap = document.createElement('div'); wrap.className = 'xg'; wrap.style.marginTop = '0';
+    [lab, ddur, dv].forEach(function (e) { wrap.appendChild(e); }); da.appendChild(wrap); da.appendChild(lp); an.insertBefore(da, $('a-prev'));
+    var ex = sec('Export and save'), de = det('Size and settings files'); var szWrap = document.createElement('div'); szWrap.className = 'xg'; szWrap.style.marginTop = '0';
+    var xs = $('x-size'), xsp = xs.nextElementSibling; szWrap.appendChild(xs); if (xsp) szWrap.appendChild(xsp); de.appendChild(szWrap); de.appendChild($('x-sj').closest('.xg')); ex.insertBefore(de, $('xmsg'));
+    collapse(sec('Share your version'), 'Copy SVG or settings as text');
+    var cd = $('s-code'); if (cd) { var dc = det('Design codes (for reviewers)'); var host = cd.parentNode; dc.appendChild(cd); dc.appendChild($('s-in')); dc.appendChild($('s-load').closest('.xg')); if (host && host.parentNode) host.remove(); sec('Submit your version').appendChild(dc); }
+    var rand = $('rand'); if (rand) { var dr = det('Choose what "Surprise me" shuffles'); dr.id = 'randwrap'; rand.parentNode.insertBefore(dr, rand); dr.appendChild(rand); var lg = rand.querySelector('legend'); if (lg) lg.remove(); }
+
+    /* splash presets */
+    var PRE = [
+      ['Sober', { axisColor: '#A5C4E0', axisW: 3, axisHead: 'open', axisSize: 1, axisDash: 'solid', axisTicks: 0, curveW: 5, curveDash: 'solid', curveGlow: 0 }],
+      ['Technical', { axisColor: '#A5C4E0', axisW: 3, axisHead: 'filled', axisSize: 0.9, axisDash: 'solid', axisTicks: 8, curveW: 5, curveDash: 'solid', curveGlow: 0 }],
+      ['Neon', { axisColor: '#7FB8F0', axisW: 3.6, axisHead: 'stealth', axisSize: 1, axisDash: 'solid', axisTicks: 0, curveW: 6.4, curveDash: 'solid', curveGlow: 0.8 }],
+      ['Dotted', { axisColor: '#A5C4E0', axisW: 3.4, axisHead: 'filled', axisSize: 0.9, axisDash: 'dashed', axisTicks: 0, curveW: 6.4, curveDash: 'dotted', curveGlow: 0 }],
+      ['Default', { axisColor: '#A5C4E0', axisW: 4, axisHead: 'filled', axisSize: 1, axisDash: 'solid', axisTicks: 0, curveW: 6.4, curveDash: 'solid', curveGlow: 0 }]];
+    var ps = document.createElement('section'); ps.className = 'grp';
+    ps.innerHTML = '<h2>Splash style</h2><p class="note" style="margin-top:0">One click, then fine-tune below.</p><div class="xg" id="presets">' + PRE.map(function (q, i) { return '<button type="button" class="btn" data-pre="' + i + '">' + q[0] + '</button>'; }).join('') + '</div>';
+    panel.insertBefore(ps, sec('Splash axes'));
+    $('presets').addEventListener('click', function (e) { var b = e.target.closest('[data-pre]'); if (b) { S = Object.assign({}, S, PRE[+b.dataset.pre][1]); render(); } });
+
+    /* gallery next to the templates */
+    var gs = sec('Gallery'), tp = sec('Starting templates');
+    if (gs && tp) { panel.insertBefore(gs, tp.nextSibling); var gp = document.createElement('p'); gp.className = 'note'; gp.innerHTML = 'Want to add yours? Go to <button type="button" class="btn" id="go-export" style="padding:4px 10px">Export and share</button>.'; gs.appendChild(gp); }
+
+    var MAP = { logo: ['Starting templates', 'Gallery', 'Layout', 'Palette', 'Sign inside the screen', 'How tiles meet the screen', 'Tile icons'], name: ['Splash style', 'Name', 'Splash axes', 'Splash curve'], animate: ['Animation'], export: ['Export and save', 'Submit your version', 'Share your version'] };
+    var secs = [].slice.call(panel.querySelectorAll(':scope > section'));
+    secs.forEach(function (x) { var h = x.querySelector('h2'); var t = h ? h.textContent : (x.querySelector('summary') || {}).textContent || ''; Object.keys(MAP).forEach(function (k) { if (MAP[k].some(function (m) { return t.indexOf(m) === 0; })) x.dataset.tab = k; }); });
+    var order = { export: ['Export and save', 'Submit your version'] };
     var col = document.querySelector('.stage-col'), uses = document.querySelector('.uses'); col.appendChild(uses);
-    var mb = panel.querySelector('.modebar');
     var TABS = [['logo', 'Logo'], ['name', 'Name and splash'], ['animate', 'Animate'], ['export', 'Export and share']];
-    mb.insertAdjacentHTML('afterend', '<div class="tabs" role="tablist" aria-label="Sections" id="tabs">' + TABS.map(function (t) { return '<button type="button" role="tab" data-t="' + t[0] + '" aria-selected="false">' + t[1] + '</button>'; }).join('') + '</div>');
+    panel.insertAdjacentHTML('afterbegin', '<div class="tabs" role="tablist" aria-label="Sections" id="tabs">' + TABS.map(function (t) { return '<button type="button" role="tab" data-t="' + t[0] + '" aria-selected="false">' + t[1] + '</button>'; }).join('') + '</div>');
     function show(t) {
       document.body.dataset.tab = t;
-      secs.forEach(function (sec) { sec.classList.toggle('tab-off', sec.dataset.tab !== t); });
+      secs.forEach(function (x) { x.classList.toggle('tab-off', x.dataset.tab !== t); });
       [].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.setAttribute('aria-selected', b.dataset.t === t); });
       var nm = t === 'name';
-      ['stage', 'sizes', 'warn', 'rand'].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.toggle('tab-off', nm); });
+      ['stage', 'sizes', 'warn', 'randwrap'].forEach(function (id) { var e = $(id); if (e) e.classList.toggle('tab-off', nm); });
       uses.classList.toggle('tab-off', !nm);
       try { sessionStorage.setItem('pmq-tab', t); } catch (e) {}
     }
-    document.getElementById('tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) { show(b.dataset.t); } });
+    $('tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); });
+    var ge = $('go-export'); if (ge) ge.addEventListener('click', function () { show('export'); window.scrollTo(0, 0); });
     var start = 'logo'; try { start = sessionStorage.getItem('pmq-tab') || 'logo'; } catch (e) {}
     show(start);
   })();
