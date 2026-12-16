@@ -25,7 +25,7 @@ body { background: var(--bg); color: var(--ink); font-family: var(--body); font-
 .wrap { max-width: 1180px; margin: 0 auto; }
 header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 20px; }
 h1 { font-family: var(--display); font-size: 28px; font-weight: 700; margin: 0; line-height: 1.1; }
-header p { color: var(--muted); margin: 0; max-width: 56ch; }
+header > p { color: var(--muted); margin: 0; max-width: 56ch; }
 .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; }
 .stage-col { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .stage { border: 1px solid var(--line); border-radius: 20px; aspect-ratio: 1; display: grid; place-items: center; background: var(--panel); }
@@ -97,6 +97,11 @@ details.more > summary::before { content: '\25B8  '; }
 details.more[open] > summary::before { content: '\25BE  '; }
 details.more > .grp, details.more > section { border: 0; padding: 0; margin: 10px 0 0; background: none; box-shadow: none; }
 details.more h2, details.more h3.sub { font: 600 13px var(--body); color: var(--muted); margin: 14px 0 6px; }
+.about { flex-basis: 100%; margin-top: 4px; font-size: 14px; }
+.about > summary { cursor: pointer; font-weight: 600; color: var(--teal); }
+.about-body { margin-top: 8px; max-width: 760px; color: var(--muted); line-height: 1.5; }
+.about-body p { max-width: none; margin: 8px 0; } .about-body ol { margin: 8px 0; padding-left: 20px; } .about-body li { margin: 4px 0; }
+.sec-desc { font-size: 13px; color: var(--muted); margin: -2px 0 12px; line-height: 1.45; }
 #gal { max-height: 380px; overflow: auto; padding-right: 4px; }
 </style>
 
@@ -104,6 +109,21 @@ details.more h2, details.more h3.sub { font: 600 13px var(--body); color: var(--
 <header>
   <h1>PyMoDAQ Logo Lab</h1>
   <p>Design a logo for PyMoDAQ: start from a template, tune it, check it still reads at 16 px, then export it or submit it to the gallery. Nothing is sent unless you submit.</p>
+  <details class="about" id="about">
+    <summary>About this tool and how it works</summary>
+    <div class="about-body">
+      <p><strong>PyMoDAQ</strong> (Modular Data Acquisition with Python) is an open-source framework for instrument control and data acquisition. The project is looking for a new logo, and this page lets anyone try ideas and share the ones they like.</p>
+      <ol>
+        <li><strong>Logo</strong>: pick a template, then change the layout, palette, sign inside the screen and the tile icons. The preview and the small-size checks (128 to 16 px) update live.</li>
+        <li><strong>Name and splash</strong>: set the PyMoDAQ lettering, then the axes and curve of the splash screen. Presets give a quick start.</li>
+        <li><strong>Animate</strong>: preview a loading animation (build, shuffle, rotate, flip, pulse) and export it as an animated SVG.</li>
+        <li><strong>Export and share</strong>: download SVG, PNG sizes or a ZIP, save your settings to a file, or submit up to three versions, ranked by preference, to the gallery.</li>
+      </ol>
+      <p><strong>Gallery and votes.</strong> Submissions are public, show the name you give (or "Anonymous") and can be voted on with the heart button. No account is needed. Votes are tied to your browser, so they are a signal of interest, not a formal ballot: a confirmation poll will follow. To have a submission removed, contact the maintainers.</p>
+      <p><strong>Privacy.</strong> Everything runs in your browser. Nothing is sent unless you press Submit or Vote, and then only your design settings, name, note and an anonymous browser id are stored.</p>
+      <p><strong>Tips.</strong> "Surprise me" shuffles the choices ticked under it. A design code (a short text starting with PMQ1:) lets you share or reopen any version. Fonts and icons come from Google Fonts, so they need an internet connection.</p>
+    </div>
+  </details>
 </header>
 <div class="grid">
   <div class="stage-col">
@@ -1151,6 +1171,29 @@ details.more h2, details.more h3.sub { font: 600 13px var(--body); color: var(--
     var gs = sec('Gallery'), tp = sec('Starting templates');
     if (gs && tp) { panel.insertBefore(gs, tp.nextSibling); var gp = document.createElement('p'); gp.className = 'note'; gp.innerHTML = 'Want to add yours? Go to <button type="button" class="btn" id="go-export" style="padding:4px 10px">Export and share</button>.'; gs.appendChild(gp); }
 
+
+    /* one-line description under each section title */
+    var DESC = {
+      'Starting templates': 'Complete designs to start from. Picking one replaces your current settings.',
+      'Gallery': 'Versions submitted by the community. Heart the ones you like; "Open in editor" loads one so you can tweak it.',
+      'Layout': 'How the four tiles and the screen are arranged: a grid, an orbit, a cross, a dial or a viewfinder. Tile icons can be hidden.',
+      'Palette': 'The four tile colors. Open the panel below to set each color and the tile shape.',
+      'Sign inside the screen': 'The symbol shown on the central screen: a signal, a spectrum, bars or a 2D map.',
+      'How tiles meet the screen': 'Optional connectors between the tiles and the screen (tabs or wires) and the two small "Python eyes".',
+      'Tile icons': 'Small scientific icons in the tiles (instruments, plots, atoms...). They only show at large sizes, so the logo stays clean at 16 px.',
+      'Splash style': 'Ready-made looks for the splash screen axes and curve.',
+      'Splash axes': 'The axes drawn on the splash screen: color, thickness, arrowhead, dashes and tick marks.',
+      'Splash curve': 'The damped signal drawn across the splash screen: thickness, dashes and glow.',
+      'Name': 'The PyMoDAQ lettering used next to the logo and in the splash: font, weight and colors.',
+      'Animation': 'Pick an animation, preview it, then export it as an animated SVG. Reduced-motion settings are respected.',
+      'Export and save': 'Download the logo as SVG or PNG, a ZIP with every size, or save and reload your settings as a file.',
+      'Submit your version': 'Send up to three versions to the gallery, ranked by preference. Your name is optional.',
+      'Share your version': 'Copy the SVG or settings as text, to paste in an email or an issue.'
+    };
+    [].forEach.call(panel.querySelectorAll(':scope > section'), function (x) {
+      var h = x.querySelector('h2'); if (!h) return;
+      Object.keys(DESC).some(function (k) { if (h.textContent.indexOf(k) === 0) { var d = document.createElement('p'); d.className = 'sec-desc'; d.textContent = DESC[k]; h.insertAdjacentElement('afterend', d); return true; } });
+    });
     var MAP = { logo: ['Starting templates', 'Gallery', 'Layout', 'Palette', 'Sign inside the screen', 'How tiles meet the screen', 'Tile icons'], name: ['Splash style', 'Name', 'Splash axes', 'Splash curve'], animate: ['Animation'], export: ['Export and save', 'Submit your version', 'Share your version'] };
     var secs = [].slice.call(panel.querySelectorAll(':scope > section'));
     secs.forEach(function (x) { var h = x.querySelector('h2'); var t = h ? h.textContent : (x.querySelector('summary') || {}).textContent || ''; Object.keys(MAP).forEach(function (k) { if (MAP[k].some(function (m) { return t.indexOf(m) === 0; })) x.dataset.tab = k; }); });
